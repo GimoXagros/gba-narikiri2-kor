@@ -1,0 +1,411 @@
+{
+  "source_sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7",
+  "baseline_sha256": "c3d13c1418e5958c31cd11b835c3102de0a0fb7a072f696a2bb831e36e83b79d",
+  "rom_sha256": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0",
+  "patch_sha256": "052ac90f0beeb00f98945d91bff55eeae0e0650738bb007ec37a68537e82c6a7",
+  "bytes": 8388608,
+  "patch_bytes": 381498,
+  "pointer_rows": 10371,
+  "pointer_and_start_mismatches": 0,
+  "writes": [
+    {
+      "owner": "field_nameplate_decoder",
+      "offset": 3516120,
+      "end": 3516212,
+      "before_sha256": "30c062884a25afff886ec7837e1b279b957ae293cc9a94ad74920220644057de",
+      "after_sha256": "faf00a8ce495d466e88896bdfe0afab29392d831ed7896da6ee4b1b6f81ab5d4"
+    },
+    {
+      "owner": "field_nameplate_text",
+      "offset": 3176976,
+      "end": 3176986,
+      "before_sha256": "2061299d2b129280cc485fddc95193c238bf77d4a139b72901ded1a6748d7b19",
+      "after_sha256": "a5f9f004d1622493cce1f3c950de9173c3619017615412389553f48a63a03674"
+    },
+    {
+      "owner": "field_nameplate_text",
+      "offset": 3219788,
+      "end": 3219798,
+      "before_sha256": "98a93d537001876810b7537c94b2e1f3487cf4d8742a6686b62b6279e24102f5",
+      "after_sha256": "dfcdbbca126bc99d74cacb89cb620191a744590fb7ca9ee0f6510ecc2d0ef82a"
+    },
+    {
+      "owner": "field_nameplate_call",
+      "offset": 558704,
+      "end": 558708,
+      "before_sha256": "c5364438142e8053a756441064f01867ab2ff6ade3b366b21ecfc012dc0f61a8",
+      "after_sha256": "8ad45e49c4243eb5dd1a8b1b5af781a3f550e7a83f7b0cd8674dcec5d2f945a0"
+    },
+    {
+      "owner": "field_nameplate_text",
+      "offset": 3220044,
+      "end": 3220051,
+      "before_sha256": "c3deee35341390a54c59b8eb9bc6b3821754dcdcf012bc1d43629a792f00541d",
+      "after_sha256": "cbeedc68dea582820a8f9ab2fd8a5383e516931d22c0779e1f1dd2d3c9395cca"
+    },
+    {
+      "owner": "field_nameplate_text",
+      "offset": 3221848,
+      "end": 3221858,
+      "before_sha256": "1722079701bf9d977df39567bfdc8a43ea5b6c115f879a9d8d8462ae982f4e18",
+      "after_sha256": "d2e81a0ee1e0509fd795013bf5d66d994f212ef8b68d93e1047abdb6868695d2"
+    },
+    {
+      "owner": "field_nameplate_call",
+      "offset": 574482,
+      "end": 574486,
+      "before_sha256": "d60d32493392d6758771b9f34f725ed2994bf9c7dd3ff1e18f1c5cc94d078d63",
+      "after_sha256": "6f1675d62597e2f631d811bd3381715e392fb876b1302ae94ff5d045481e202a"
+    },
+    {
+      "owner": "field_nameplate_text",
+      "offset": 3222024,
+      "end": 3222033,
+      "before_sha256": "cf88c4544e9a0757c7c181ed045bcdd548d9b241b31d568fa44cd7f529314f5b",
+      "after_sha256": "970347d6336e98e1c85695785b6c3158b3122ef7a9368d8f2f87fb0951eb34af"
+    },
+    {
+      "owner": "status_int_column",
+      "binding": 83496,
+      "offset": 2901524,
+      "end": 2901530,
+      "before_sha256": "0d67fcaac9388b282beb30635223820876207ccd23c3b18331089b259eb22978",
+      "after_sha256": "d8a9d6ea3a35d451a4492a0c2c6c33ef5d94fefd8f517199f07eb3ec404ec5ef"
+    },
+    {
+      "owner": "status_int_column",
+      "binding": 101048,
+      "offset": 2903264,
+      "end": 2903270,
+      "before_sha256": "0d67fcaac9388b282beb30635223820876207ccd23c3b18331089b259eb22978",
+      "after_sha256": "d8a9d6ea3a35d451a4492a0c2c6c33ef5d94fefd8f517199f07eb3ec404ec5ef"
+    },
+    {
+      "owner": "status_int_column",
+      "binding": 104440,
+      "offset": 2908284,
+      "end": 2908291,
+      "before_sha256": "71373371d55d179227146cb462963ebfbf1271ea56fdde3677f1cd20530a2fd5",
+      "after_sha256": "1f2479d126916e26514355f43198d9750a001b952e322ad77303b03281de19e5"
+    },
+    {
+      "owner": "status_int_column",
+      "binding": 104584,
+      "offset": 2908420,
+      "end": 2908428,
+      "before_sha256": "f056786bafa669b3ae8899e57dbd396d3ac3645283829597b1192ca41790bb07",
+      "after_sha256": "22f2dc1d8af505821f36ef04c10b8a8b499fd0761295313df23f8643da5a15bd"
+    },
+    {
+      "owner": "status_int_column",
+      "binding": 676280,
+      "offset": 3618884,
+      "end": 3618890,
+      "before_sha256": "8e0ba27c3c9a054bd27c8ae3dafe3de6d687442be0cdc012eaa824ace28a66ae",
+      "after_sha256": "26810331bdac633d00aa7f67407cd87e80c57fce5bb89456068ce14cfe912698"
+    }
+  ],
+  "version": "v1.1e",
+  "issue": 29,
+  "project_source_revision": "de76bc385291c74a94aa821109628d4e2342c05d",
+  "rooms": {
+    "guardian": {
+      "v11a_nameplate_equals_v11d": true,
+      "changed_pixel_bounds_xyxy": [
+        8,
+        101,
+        55,
+        112
+      ],
+      "v11d_png": "115be11c043c63f1c2d80a024a2e157efddd210105fdd832078ecf080a41c928",
+      "v11e_png": "165af5c6039332dee49698b5eb2bd633f642221c84317fa32922b36c26665c33"
+    },
+    "bandit": {
+      "v11a_nameplate_equals_v11d": true,
+      "changed_pixel_bounds_xyxy": [
+        8,
+        104,
+        55,
+        112
+      ],
+      "v11d_png": "5853705e49e60d463bf0fb1a843b88687a37787bac250a8f8b14ca0c07a8acce",
+      "v11e_png": "e8c410517b1fa13e187eedcafae7bc982ad5894ff8c69c514bf378acbb174b63"
+    },
+    "merchant": {
+      "v11a_nameplate_equals_v11d": true,
+      "changed_pixel_bounds_xyxy": [
+        8,
+        101,
+        55,
+        112
+      ],
+      "v11d_png": "69fe29062dce421aed084d954cfe7bc0cae44670930d64ea39e1140be11a6ca0",
+      "v11e_png": "4fe6a8db1191f9344687712d45f40821743afec2caa83fa9448a09f9ec2e0e54"
+    }
+  },
+  "room_fixture": "Game navigation from an ordinary save followed by edited room, event and position fields. The game itself loaded each map, opened each NPC interaction and rendered the full frame.",
+  "room_inputs": "verification/issue29-room-inputs.json",
+  "runtime_core": "mGBA libretro 0.11-219-e31759b",
+  "npc_cpu": {
+    "suite": "tests/test_issue29_npc.py",
+    "rom_sha256": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0",
+    "unicorn": "2.1.4",
+    "environment": "ARM Thumb, original field BL, controlled name-window descriptor and tile resources",
+    "tests": 3,
+    "failed": 0,
+    "scope": "Direct fixed-name r1 literals reaching 08001DDC in field script native code at 0807D000..08098FFF. No claim for held-register/table indirections or arbitrary code elsewhere.",
+    "tested": [
+      {
+        "name": "행상인",
+        "slot": "0x8307a10",
+        "call": "0x8082aca",
+        "background": 0,
+        "tile_count": 3,
+        "rendered_tile_sha256": "563038394a3c8ee09b04337dbe113df084bf60f7097f2d9e5945dea01edeab1e",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": null,
+        "fallback_glyphs_checked_on_unsupported_width": false
+      },
+      {
+        "name": "행상인",
+        "slot": "0x8307a10",
+        "call": "0x8082aca",
+        "background": 11,
+        "tile_count": 3,
+        "rendered_tile_sha256": "ffb3244cd77644269057bbba78cf8a897be34cf723f1fbd3d8998e1105d5d22b",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": null,
+        "fallback_glyphs_checked_on_unsupported_width": false
+      },
+      {
+        "name": "가디언",
+        "slot": "0x831214c",
+        "call": "0x8085dc0",
+        "background": 0,
+        "tile_count": 3,
+        "rendered_tile_sha256": "dd2cb3be9ead972f68e87de23b2bf88c4a1c8dc04226f5e8368ad76f7053dcc5",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": null,
+        "fallback_glyphs_checked_on_unsupported_width": false
+      },
+      {
+        "name": "가디언",
+        "slot": "0x831214c",
+        "call": "0x8085dc0",
+        "background": 11,
+        "tile_count": 3,
+        "rendered_tile_sha256": "095fa919ac7458e27b1b359b65c579ec9fd66486bd076d782206e0f80ad7028c",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": null,
+        "fallback_glyphs_checked_on_unsupported_width": false
+      },
+      {
+        "name": "탑의 파수꾼",
+        "slot": "0x831224c",
+        "call": "0x8088670",
+        "background": 0,
+        "tile_count": 6,
+        "rendered_tile_sha256": "2c6c8de17cf1187941e19ecde1d79557ccef6826b7a84af15b10accbcece466c",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": 4,
+        "fallback_glyphs_checked_on_unsupported_width": true
+      },
+      {
+        "name": "탑의 파수꾼",
+        "slot": "0x831224c",
+        "call": "0x8088670",
+        "background": 11,
+        "tile_count": 6,
+        "rendered_tile_sha256": "7cbb2b17e005f18deb053429c18c75080727a80e437650c46b08a13b6259ad3f",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": 4,
+        "fallback_glyphs_checked_on_unsupported_width": true
+      },
+      {
+        "name": "정보상",
+        "slot": "0x8312958",
+        "call": "0x808c08a",
+        "background": 0,
+        "tile_count": 3,
+        "rendered_tile_sha256": "2f1815dbbd9195e33a3461ea0ee2617281e11ba0d1e2398f7edeae58558c619c",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": null,
+        "fallback_glyphs_checked_on_unsupported_width": false
+      },
+      {
+        "name": "정보상",
+        "slot": "0x8312958",
+        "call": "0x808c08a",
+        "background": 11,
+        "tile_count": 3,
+        "rendered_tile_sha256": "a210db15fe84661588eec5f33e7353e2fc9c95d92365de6b0258edca7ef92b5a",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": null,
+        "fallback_glyphs_checked_on_unsupported_width": false
+      },
+      {
+        "name": "파수꾼 도적",
+        "slot": "0x8312a08",
+        "call": "0x808c412",
+        "background": 0,
+        "tile_count": 6,
+        "rendered_tile_sha256": "381bdd7f8aece657bc8d817ea9a684fb952491b062c9eadc29b64c517c72b1b3",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": 4,
+        "fallback_glyphs_checked_on_unsupported_width": true
+      },
+      {
+        "name": "파수꾼 도적",
+        "slot": "0x8312a08",
+        "call": "0x808c412",
+        "background": 11,
+        "tile_count": 6,
+        "rendered_tile_sha256": "2ccec4ce111965e2c2830724321fcee2134fbc7bb5dfb2c728020e7d0b72b033",
+        "matches_expected_tiles": true,
+        "neighbor_stack_and_registers": true,
+        "lexical_space_advance_px": 4,
+        "fallback_glyphs_checked_on_unsupported_width": true
+      }
+    ],
+    "follow_up": {
+      "clothing_reward": {
+        "source_slots": [
+          "0836B9EC",
+          "0836B9FC"
+        ],
+        "component": "080A2640 alternate prize popup",
+        "observed": "Caller 080A26D4 forces r1=0, which uses translated %s 획득. 080A26E0 forces r1=1, which uses the native kana fragments. No direct BL or absolute Thumb pointer to 080A26E0 found in Japanese image. Gameplay reachability not established."
+      },
+      "debug_item_selector": {
+        "source_slots": [
+          "0836BD74",
+          "0836BD88"
+        ],
+        "component": "080A27A6 to 080A2D44 in the debug menu dispatch",
+        "observed": "Item-selection text and success message, not speaker names. Not exercised."
+      }
+    }
+  },
+  "status_screens": [
+    "party Julio",
+    "party Caro",
+    "party Mint",
+    "costume growth",
+    "monster scanned",
+    "monster unknown"
+  ],
+  "status_x_delta_pixels": -8,
+  "status_pixels_changed_outside_value": 0,
+  "status_pre_halfspace_reproduced": true,
+  "trade_status": "Static format readback only. No multiplayer run.",
+  "performance": {
+    "character": {
+      "movements": 220,
+      "selection_p99": 17,
+      "unresolved": 0,
+      "display_max": 2,
+      "comparison_v11d": {
+        "SELECTION_EVENTS.csv": true,
+        "ORACLE.json": true
+      }
+    },
+    "buy": {
+      "movements": 1050,
+      "selection_p99": 7,
+      "unresolved": 0,
+      "display_max": 2,
+      "comparison_v11d": {
+        "SELECTION_EVENTS.csv": true,
+        "ORACLE.json": true
+      }
+    },
+    "item": {
+      "movements": 1560,
+      "selection_p99": 8,
+      "unresolved": 0,
+      "display_max": 2,
+      "comparison_v11d": {
+        "SELECTION_EVENTS.csv": true,
+        "ORACLE.json": true
+      }
+    },
+    "sell": {
+      "movements": 1080,
+      "selection_p99": 7,
+      "unresolved": 0,
+      "display_max": 2,
+      "comparison_v11d": {
+        "SELECTION_EVENTS.csv": true,
+        "ORACLE.json": true
+      }
+    },
+    "monster": {
+      "movements": 1420,
+      "selection_p99": 7,
+      "unresolved": 0,
+      "display_max": 4,
+      "comparison_v11d": {
+        "SELECTION_EVENTS.csv": true,
+        "ORACLE.json": true
+      }
+    },
+    "costume": {
+      "movements": 2000,
+      "selection_p99": 7,
+      "unresolved": 0,
+      "display_max": 3,
+      "comparison_v11d": {
+        "SELECTION_EVENTS.csv": true,
+        "ORACLE.json": true
+      }
+    }
+  },
+  "save": {
+    "kind": "save",
+    "sha256": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0",
+    "process_runs": 11,
+    "screenshot_matches": 22,
+    "eeprom_exports_byte_identical": true,
+    "normal_saves_roundtrip": true,
+    "suspend_consumed": true,
+    "input_saves_unchanged": true,
+    "input_saves_sha256": {
+      "default": "7a2aabb14c53d893af8cdf174f1656a1f49684f40ee8b0f2d9e13a02df8ea230",
+      "mixed": "f63a0592c4f529f6746aac88edd8b2e0f6a170651d3c13869799e828200d0e7c",
+      "suspend": "3dd036e865b0b1a038f1eb67afc37a549749687f80abdb1d1fdd2f4e850eee66"
+    },
+    "ram_interventions": 0
+  },
+  "environment_limits": [
+    "My Boy Premium",
+    "physical GBA/2DS",
+    "multiplayer session",
+    "unmodified progression through puzzles"
+  ],
+  "screenshot_sha256": {
+    "issue29-npc.png": "7267c4fb1f28a68062ae77eaa867b4bfd3d79da2e0587c9e568b1eca334852de",
+    "issue29-int.png": "266f28fdee7d48c48fecae4a4abfa49d0bad75a35bbff1b57e2caef92815a945"
+  },
+  "npc_suspend_save_retest": {
+    "game_generated_suspend_saves": 3,
+    "cold_launches": {
+      "mGBA": 3,
+      "VBA-M": 3
+    },
+    "room_names": [
+      "guardian",
+      "bandit",
+      "merchant"
+    ],
+    "private_saves_only": true
+  }
+}

@@ -2,13 +2,19 @@
 
 ![테일즈 오브 더 월드 나리키리 던전 2](logo.png)
 
+**[v1.1e 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e)**
+
+가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼의 대화창 이름과 지력 수치의 정렬을 고쳤습니다. 일본어 원본 AN9J에 누적 패치를 적용하면 8MiB ROM이 생성됩니다. [패치 적용과 검증 범위](docs/V11E_PACKAGE.md) · [검증 결과](verification/v1.1e.json)
+
+## 이전 v1.1d 기록
+
 **[v1.1d 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1d)**
 
 퀘스트 대사의 목표물과 스펙터클즈 전투 정보창에서 깨지던 글자를 수정했습니다. 전투·결과 화면의 TARGET, HIT, BONUS, EXP, GALD, LEVEL UP!은 일본어판 그래픽으로 복원했습니다. 코스튬 여섯 종의 명칭과 VBA-M에서 첫 마을의 SELECT 메뉴를 열 때 발생하던 멈춤도 수정했습니다.
 
 2026-11-28에 공개한 v1.1d 파일을 레벨 상승 표시 복원본으로 교체했습니다. 이전 v1.1d의 결과 해시가 `705d92a1…`이면 새 패키지를 받아 일본어 원본에 다시 적용하세요.
 
-## 패치 적용
+### v1.1d 패치 적용
 
 릴리스에서 `Xagros_Narikiri2_KOR_v1.1d_JP_PACKAGE.zip`을 받아 새 폴더에 풉니다. 수정하지 않은 일본어 원본(AN9J)과 Python 3.10 이상을 사용합니다.
 
