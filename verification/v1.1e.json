@@ -107,7 +107,7 @@
   ],
   "version": "v1.1e",
   "issue": 29,
-  "project_source_revision": "de76bc385291c74a94aa821109628d4e2342c05d",
+  "baseline_source_revision": "de76bc385291c74a94aa821109628d4e2342c05d",
   "rooms": {
     "guardian": {
       "v11a_nameplate_equals_v11d": true,
