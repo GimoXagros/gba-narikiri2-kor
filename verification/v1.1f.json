@@ -1,0 +1,421 @@
+{
+  "source_sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7",
+  "baseline_sha256": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0",
+  "rom_sha256": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581",
+  "patch_sha256": "3472ea75fc25d877c2c9cda699056ff049f38a1ac534ae9f242dbc21fafe47d5",
+  "bytes": 8388608,
+  "patch_bytes": 381532,
+  "pointer_rows": 10371,
+  "pointer_and_start_mismatches": 0,
+  "writes": [
+    {
+      "owner": "event_name_text",
+      "offset": 3167676,
+      "end": 3167681,
+      "before_sha256": "b6501f9e566c7b762473a7bbe31c03846c083978ec5cc13a4570a66c496a2c57",
+      "after_sha256": "28ddaf770e4728703307c462aa0ea788886a05a28f53015e45c7f59af797f73e"
+    },
+    {
+      "owner": "event_name_text",
+      "offset": 3167668,
+      "end": 3167672,
+      "before_sha256": "a41e3b15883a890a252f039b9c82093aca6e29c355f0f3d5812662900f44b81c",
+      "after_sha256": "6df481807b47e079c49a4b8ec60d382405cea29e568a5f322282d55c9e87b722"
+    },
+    {
+      "owner": "event_name_text",
+      "offset": 3167660,
+      "end": 3167665,
+      "before_sha256": "10c15aecbebf5cd6a57a306bae79224fe177bce64177aa63bddddbc8126dda0c",
+      "after_sha256": "d3b7ab22cef36895396b8548ef8fbc27bd90454d19a7ade4046659142bd1e917"
+    },
+    {
+      "owner": "event_name_call",
+      "offset": 524612,
+      "end": 524616,
+      "before_sha256": "255a624f5c6b4697666db3828037d9942d7a35ee6e41da37d37e9b5ff4a0e4b4",
+      "after_sha256": "36269b2bd66fd0e1fed5e5fd0f5702cd5d4a3bfb612e677bee8853f0d0178e7d"
+    },
+    {
+      "owner": "event_name_call",
+      "offset": 524886,
+      "end": 524890,
+      "before_sha256": "c5cd1e8e9276cdd1365103580a624fb6cb1550cd1e46cc5b96e1b6c2b84120ee",
+      "after_sha256": "c0552f2d851a342e14c68cfb995a472df307a32fcee9b56a726de5f4939e1b7e"
+    }
+  ],
+  "version": "v1.1f",
+  "changed_bytes_vs_v11e": 22,
+  "stages": {
+    "SOURCE_QA": "PASS: three indexed labels",
+    "STATIC_BINARY_QA": "PASS",
+    "RC_BUILD": "PASS: two identical builds",
+    "RC_READBACK_QA": "PASS: full BPS round trip and final tile readback",
+    "RUNTIME_SMOKE": "PASS: mGBA with edited event fixtures and separate save tests"
+  },
+  "event_table": "0x73809C",
+  "event_slots": [
+    "0x3055BC",
+    "0x3055B4",
+    "0x3055AC"
+  ],
+  "thumb_calls": [
+    "0x80144",
+    "0x80256"
+  ],
+  "tile_tests": {
+    "indexed_cases": 24,
+    "other_field_comparisons": 83,
+    "changed_glyph_ids": 0,
+    "scope": "Three names, two calls, two backgrounds, two window geometries. Additional field fixtures include aliases, not unique NPCs."
+  },
+  "events": {
+    "core": "mGBA",
+    "core_version": "0.11-219-e31759b",
+    "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+    "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+    "option_overrides": {
+      "mgba_use_bios": "OFF",
+      "mgba_skip_bios": "ON",
+      "mgba_frameskip": "disabled",
+      "mgba_frameskip_interval": "0"
+    },
+    "before_rom_sha256": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0",
+    "after_rom_sha256": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581",
+    "method": "Separate cold boots using a copy of the same ordinary EEPROM. Replayed final-water, omitting its last eight operations, from verification/issue29-room-inputs.json, saved a ROM-specific checkpoint at frame 4184. Reloaded it for each room. Selected the destination with normal world map buttons and entered through its own initialization, then edited event flags, player position and queued an in-dungeon room transition, then walked up to trigger the original event. No ROM, tile or framebuffer edits.",
+    "screenshot_frame": 5677,
+    "comparison_sha256": "1aeec917bf552c7fce529d5892e5db04ab2fe69ec36c048f86a0509d23748dce",
+    "scenes": {
+      "celsius": {
+        "before": "854d09e0d69607da10ea9ccce789e33161fb098ba80091cdbfc803a935d0896f",
+        "after": "0a7ad8fca8754e7d4d6ca1b4ee967afcf819071382834d6c0b4d8b151be0a81c",
+        "diff_bounds_xyxy": [
+          8,
+          104,
+          47,
+          112
+        ],
+        "korean": "셀시우스",
+        "entry_before_after_equal": [
+          {
+            "celsius-world-entry.png": "fb27eff7ca8278f48625c471aba96c1d66989d3d961eabe0c7befa19e64ae2e3"
+          },
+          {
+            "celsius-entry-3.png": "3a650926c9999a5dacbf622bd816d507c6b7bcdb1d054187302ad7c26c8b007b"
+          },
+          {
+            "celsius-room.png": "7b05cd9a162f0df09820f0feacf3b3c3612ade1696939ded13e18856a1f7c594"
+          },
+          {
+            "celsius-pos.png": "3133f56b84733ee949d008094e8091c1102808d5d1c2ea1829b110bc9ff96443"
+          }
+        ],
+        "next_12_framesets_diff_bounds": [
+          [
+            8,
+            104,
+            47,
+            112
+          ],
+          [
+            8,
+            104,
+            47,
+            112
+          ],
+          null,
+          [
+            8,
+            104,
+            47,
+            112
+          ],
+          [
+            8,
+            104,
+            47,
+            112
+          ],
+          [
+            8,
+            104,
+            47,
+            112
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "korean_prompt": "d64ddcd9a8fa7665b92240d0ef3b9de86beba770d06351d42e371a3bb81462ec",
+        "jp_same_route": "db3414a0935e161be4dcf13d002ee33b318fcac5919afe37a5d92e98692f9190",
+        "fresh_boot_match": true
+      },
+      "dhaos": {
+        "before": "b94f782e014c6fd46ce1e67c25ad3debb05e1323b414b21b28ee9d65346dfa33",
+        "after": "b4e6a0b584d303fa3d454c5c56f3ecbcac90e9c38845bc500919ca19d4fff26c",
+        "diff_bounds_xyxy": [
+          8,
+          101,
+          31,
+          112
+        ],
+        "korean": "다오스",
+        "entry_before_after_equal": [
+          {
+            "dhaos-world-entry.png": "4a66ca90cd28d29747e566a30f4ed3c884fefe7e64e74d549f35fb23bb829073"
+          },
+          {
+            "dhaos-entry-3.png": "cf374d7a0af9a97ed6c0ae892b435dab6ffb9f1abaedd03fe930d31638162cf7"
+          },
+          {
+            "dhaos-room.png": "cafdfc225eefc527d68c074587e55c8eb6bc90adccb61e165a4cda5f70ec9041"
+          },
+          {
+            "dhaos-pos.png": "ff8f819ad155a6a3315849d5951def80dd4b9c23071175ed4fa96accb639c42c"
+          }
+        ],
+        "next_12_framesets_diff_bounds": [
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          null,
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          [
+            8,
+            101,
+            31,
+            112
+          ],
+          null,
+          null,
+          null,
+          null
+        ],
+        "korean_prompt": "ce4a11222f1f7436b96022b289c837af2f9e188e307ac068499d4fcd4d57612c",
+        "jp_same_route": "a4e1c044d8f28b2ac359aab177bca81a9d19a593ee6ffbe7537e5cd9d443450b",
+        "fresh_boot_match": true
+      },
+      "valkyrie": {
+        "before": "cb28b6080c048eb61669d466b31ddc3b7b90e15738cac96d942285a1cee808cf",
+        "after": "77858bf54df660eba0ec3021bd2a272586108d78bebc0d8bda14046715943271",
+        "diff_bounds_xyxy": [
+          8,
+          104,
+          55,
+          112
+        ],
+        "korean": "왈큐레",
+        "entry_before_after_equal": [
+          {
+            "valkyrie-world-entry.png": "fb17d99df2e6f8f526b0bbe3e96909cb08accf7a8acfa88e5e22aecf7bf8f99a"
+          },
+          {
+            "valkyrie-entry-3.png": "b01579285df3c7c2aa0834eb2528584ab42b4c47cdc74b44f8ae4b6d69a31790"
+          },
+          {
+            "valkyrie-room.png": "8b14aa743029a92c526a7409bf9180d2d0a61e3e16b271836c9d28b0b6bbbc14"
+          },
+          {
+            "valkyrie-pos.png": "44139060ea5c983d2f24105732173a50882867db4b970e09e9c181ef25f49635"
+          }
+        ],
+        "next_12_framesets_diff_bounds": [
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          null,
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          [
+            8,
+            104,
+            55,
+            112
+          ],
+          null,
+          null,
+          null,
+          null
+        ],
+        "korean_prompt": "dc5ed2d040f6369f8cf702d5700ae32cf8236660194740f4212e17254234e110",
+        "jp_same_route": "a0827923cd2ba0518d4f71957cec82c92c02286cfe2d908250683a3436f3740c",
+        "fresh_boot_match": true
+      }
+    },
+    "additional": "From each frame 5587 checkpoint, pressed A for 4 frames then released for 115 frames, 12 times. The full before/after screenshots differed exclusively within the nameplate or were identical. The historical English save name Kyari renders incorrectly at the confirmation prompt in both builds. Korean profile RAM substitution displayed 캐로 in all three prompts.",
+    "excluded": [
+      "natural story progression",
+      "physical hardware",
+      "My Boy Premium"
+    ]
+  },
+  "room_controls_v11e": {
+    "guardian": "165af5c6039332dee49698b5eb2bd633f642221c84317fa32922b36c26665c33",
+    "merchant": "4fe6a8db1191f9344687712d45f40821743afec2caa83fa9448a09f9ec2e0e54",
+    "bandit": "e8c410517b1fa13e187eedcafae7bc982ad5894ff8c69c514bf378acbb174b63"
+  },
+  "jp_comparison": {
+    "method": "Direct cross-dungeon room injection corrupted backgrounds on both Japanese and Korean images. Rejected those fixtures. Enter each dungeon via world map before modifying room state.",
+    "celsius_bg_vram_06000000_0600BFFF_sha256": "c75bae930489377c3675fdff76ed6e87d26a45009b350bc58dfd7f1fe023e09e",
+    "celsius_180_frame_mode_differences_top_96_rows": 0,
+    "dhaos_valkyrie_top_96_pixel_differences": 0
+  },
+  "save": {
+    "kind": "save",
+    "sha256": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581",
+    "process_runs": 11,
+    "screenshot_matches": 22,
+    "eeprom_exports_byte_identical": true,
+    "normal_saves_roundtrip": true,
+    "suspend_consumed": true,
+    "input_saves_unchanged": true,
+    "input_saves_sha256": {
+      "default": "7a2aabb14c53d893af8cdf174f1656a1f49684f40ee8b0f2d9e13a02df8ea230",
+      "mixed": "f63a0592c4f529f6746aac88edd8b2e0f6a170651d3c13869799e828200d0e7c",
+      "suspend": "3dd036e865b0b1a038f1eb67afc37a549749687f80abdb1d1fdd2f4e850eee66"
+    },
+    "ram_interventions": 0
+  },
+  "second_reload": {
+    "default": {
+      "save_sha256": "36c79d86c7aca94c294d475b18780799d18b34cb213fa1bcceb9c277d0bb636b",
+      "second_reload": true,
+      "semantic_equal": true,
+      "ram_interventions": 0,
+      "pixel_matches": [
+        "audio-final.png",
+        "audio-final_4x.png"
+      ]
+    },
+    "mixed": {
+      "save_sha256": "1cab4497466c012d46a9dda89afc83922d742a227b1f584e430b714f97749808",
+      "second_reload": true,
+      "semantic_equal": true,
+      "ram_interventions": 0,
+      "pixel_matches": [
+        "audio-final.png",
+        "audio-final_4x.png"
+      ]
+    }
+  },
+  "performance": {
+    "buy": {
+      "movements": 1050,
+      "selection_p99": 7,
+      "display_max": 2,
+      "unresolved": 0,
+      "events_and_oracle_match_v11e": true
+    },
+    "character": {
+      "movements": 220,
+      "selection_p99": 17,
+      "display_max": 2,
+      "unresolved": 0,
+      "events_and_oracle_match_v11e": true
+    },
+    "sell": {
+      "movements": 1080,
+      "selection_p99": 7,
+      "display_max": 2,
+      "unresolved": 0,
+      "events_and_oracle_match_v11e": true
+    },
+    "item": {
+      "movements": 1560,
+      "selection_p99": 8,
+      "display_max": 2,
+      "unresolved": 0,
+      "events_and_oracle_match_v11e": true
+    },
+    "monster": {
+      "movements": 1420,
+      "selection_p99": 7,
+      "display_max": 4,
+      "unresolved": 0,
+      "events_and_oracle_match_v11e": true
+    },
+    "costume": {
+      "movements": 2000,
+      "selection_p99": 7,
+      "display_max": 3,
+      "unresolved": 0,
+      "events_and_oracle_match_v11e": true
+    }
+  },
+  "status_screens_matching_v11e": 6,
+  "screenshot_sha256": {
+    "issue29-events.png": "1aeec917bf552c7fce529d5892e5db04ab2fe69ec36c048f86a0509d23748dce"
+  },
+  "not_run": [
+    "My Boy Premium",
+    "hardware",
+    "full playthrough",
+    "link cable"
+  ]
+}
