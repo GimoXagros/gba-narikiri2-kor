@@ -29,7 +29,7 @@ def replay(core, rom, save, scene, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scene", choices=("guardian", "merchant", "bandit"))
+    parser.add_argument("scene", choices=("guardian", "merchant", "bandit", "celsius", "dhaos", "valkyrie"))
     for name in ("core", "rom", "save", "out"):
         parser.add_argument("--" + name, required=True, type=Path)
     replay(**vars(parser.parse_args()))

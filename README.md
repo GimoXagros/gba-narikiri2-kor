@@ -2,6 +2,12 @@
 
 ![테일즈 오브 더 월드 나리키리 던전 2](logo.png)
 
+**[v1.1f 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1f)**
+
+만년빙동의 셀시우스, 환상의 섬의 다오스, 시련의 탑의 왈큐레와 대화할 때 이름이 깨지던 문제를 고쳤습니다. 일본어 원본 AN9J에 적용하는 8MiB 누적 패치입니다. [적용 방법과 검증 범위](docs/V11F_PACKAGE.md) · [검증 결과](verification/v1.1f.json)
+
+## 이전 v1.1e 기록
+
 **[v1.1e 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e)**
 
 가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼의 대화창 이름과 지력 수치의 정렬을 고쳤습니다. 일본어 원본 AN9J에 누적 패치를 적용하면 8MiB ROM이 생성됩니다. [패치 적용과 검증 범위](docs/V11E_PACKAGE.md) · [검증 결과](verification/v1.1e.json)
