@@ -1,0 +1,777 @@
+{
+  "synthetic_hud": {
+    "draws": 2115,
+    "max_used": 19,
+    "old_image_changed": 0,
+    "fallback": 0
+  },
+  "version": "v1.1g",
+  "build": {
+    "source_sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7",
+    "baseline_sha256": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581",
+    "rom_sha256": "9eaeaad9a34a6706fe35efc8156f15e2d3265f3c399f9f33ce19c51e2f9f4d90",
+    "patch_sha256": "79ab24704bcea9115f0c6c22bce80edf387d968361a1d3914c99ae8248ac26ed",
+    "bytes": 8388608,
+    "patch_bytes": 381769,
+    "pointer_rows": 10371,
+    "pointer_and_start_mismatches": 0,
+    "writes": [
+      {
+        "owner": "shop_item_call",
+        "offset": 98050,
+        "end": 98054,
+        "before_sha256": "2ca088e515e0d96f999014b7ff4b1db420be5f12d22efe2b5f5731ae6537e2d6",
+        "after_sha256": "7c43181986e6666ab5c9550b123009446a4f6f45742071826d0d675fb7594aa9"
+      },
+      {
+        "owner": "shop_item_row",
+        "offset": 3479112,
+        "end": 3479224,
+        "before_sha256": "9fdc400fd0a1d27eeced04c2f49c65455bf975e9776ea663febf2b95a7bf3c08",
+        "after_sha256": "e4af77a3668e55c44e786fdd6ec689e9a9c4d44138694fda58f73fbb24db7dc6"
+      },
+      {
+        "owner": "tile_reserve",
+        "offset": 3591032,
+        "end": 3591152,
+        "before_sha256": "4dd6a23282e7363b7f075a21aa8623f506866561177a04fb015cd5250eba5779",
+        "after_sha256": "dc2586a8b58453dc7f85d7972d35279eb333810eed9c5928d59fcc082c02425d"
+      },
+      {
+        "owner": "single_exhaustion",
+        "offset": 810192,
+        "end": 810194,
+        "before_sha256": "4dc8ee25cd10196e32c85ed2866441d9a88250f21cf11f7667011f7c44adcc84",
+        "after_sha256": "7ed601577eaf38d2cc2957da5327b3192d7e4623ca30035c641528fc54c6bc24"
+      },
+      {
+        "owner": "reserve_call",
+        "offset": 810530,
+        "end": 810534,
+        "before_sha256": "68c6fbd60981092156a0cd5a38c5f5115bb5eba7f6e89c9db879bfb9714f09cd",
+        "after_sha256": "c8a612e157699ad9293652d191e5a3e0ea9077ba46a6222af3c625292958d3af"
+      },
+      {
+        "owner": "reserve_call",
+        "offset": 3527338,
+        "end": 3527342,
+        "before_sha256": "dc1ef550b04bb50485759f17be4220deee3663c2fc1af234bda1cf7b32866a24",
+        "after_sha256": "ca35e599132dde14a60e2db49eccbc59761f438368b9869fcc642cce8a5d2983"
+      },
+      {
+        "owner": "job_selector",
+        "offset": 808028,
+        "end": 808029,
+        "before_sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db",
+        "after_sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+      },
+      {
+        "owner": "job_selector",
+        "offset": 808182,
+        "end": 808183,
+        "before_sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3",
+        "after_sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a"
+      },
+      {
+        "owner": "job_selector",
+        "offset": 808190,
+        "end": 808191,
+        "before_sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4",
+        "after_sha256": "4d7b3ef7300acf70c892d8327db8272f54434adbc61a4e130a563cb59a0d0f47"
+      },
+      {
+        "owner": "job_selector",
+        "offset": 806710,
+        "end": 806711,
+        "before_sha256": "26e5bfe4b0686167e3e4e0aac40cbae03515171d375f91ea563c9c044e9c5cc7",
+        "after_sha256": "68325720aabd7c82f30f554b313d0570c95accbb7dc4b5aae11204c08ffe732b"
+      },
+      {
+        "owner": "job_selector",
+        "offset": 806734,
+        "end": 806735,
+        "before_sha256": "26e5bfe4b0686167e3e4e0aac40cbae03515171d375f91ea563c9c044e9c5cc7",
+        "after_sha256": "68325720aabd7c82f30f554b313d0570c95accbb7dc4b5aae11204c08ffe732b"
+      }
+    ]
+  },
+  "independent_rebuild_and_jp_apply": "byte identical",
+  "shop": {
+    "vba-f": {
+      "core_version": "2.1.3 115defb",
+      "core_sha256": "bcb5fb8ab944caa5a1ed06213a2dc3747a2ac3741bc953d06afdae0915cb7f4d",
+      "rom_sha256": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": true
+    },
+    "rc-vba-fix": {
+      "core_version": "2.1.3 115defb",
+      "core_sha256": "bcb5fb8ab944caa5a1ed06213a2dc3747a2ac3741bc953d06afdae0915cb7f4d",
+      "rom_sha256": "9eaeaad9a34a6706fe35efc8156f15e2d3265f3c399f9f33ce19c51e2f9f4d90",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": false
+    },
+    "mgba-jp": {
+      "core_version": "0.11-219-e31759b",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "rom_sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": false
+    },
+    "mgba-a": {
+      "core_version": "0.11-219-e31759b",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "rom_sha256": "8823db1cb72f1328136ccfd8fff1fbdca0c8489cbc7ccf90f7e4ecdbb1c37776",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": false
+    },
+    "mgba-b": {
+      "core_version": "0.11-219-e31759b",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "rom_sha256": "32ed708c0c8c26074829a163000dd5504a5a7a1fbcd4f1319c2eb1f45d438677",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": true
+    },
+    "mgba-c": {
+      "core_version": "0.11-219-e31759b",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "rom_sha256": "bf9e425dc172fb36b0f3ab221a14299898768a8bf5e7e7c36feaf7242f86334c",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": true
+    },
+    "mgba-f": {
+      "core_version": "0.11-219-e31759b",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "rom_sha256": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": true
+    },
+    "rc-mgba-fix": {
+      "core_version": "0.11-219-e31759b",
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "rom_sha256": "9eaeaad9a34a6706fe35efc8156f15e2d3265f3c399f9f33ce19c51e2f9f4d90",
+      "input_save_sha256": "22a0d60e717d0982455af7c24a5630fc3256d845b1db85b4ef89f8a8b8987cf2",
+      "stalled": false
+    }
+  },
+  "compact_bindings": 1420,
+  "cpu_scope": "Direct draw and constructed lists. Not proof of normal gameplay access.",
+  "cpu": {
+    "0801A696": {
+      "name": "082C7A54 stack copy",
+      "rows": 8,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C354": {
+      "name": "082C7B60 command pairs 13",
+      "rows": 14,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C392": {
+      "name": "083AE0C0 party",
+      "rows": 7,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C3FA": {
+      "name": "083AE408 monster",
+      "rows": 16,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1333,
+      "transitions": 592,
+      "peak_reserve": 12,
+      "pixel_mismatch": 0
+    },
+    "0801C43A": {
+      "name": "083AE69C enemy",
+      "rows": 7,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C4D8": {
+      "name": "083AE6BC",
+      "rows": 16,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 487,
+      "transitions": 216,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C4FA": {
+      "name": "083AE7D8",
+      "rows": 10,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C536": {
+      "name": "083AE804",
+      "rows": 10,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 91,
+      "transitions": 40,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C572": {
+      "name": "083AE858",
+      "rows": 10,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 91,
+      "transitions": 40,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C5B2": {
+      "name": "083AE8AC",
+      "rows": 2,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C5DE": {
+      "name": "083AE8B8",
+      "rows": 2,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C61A": {
+      "name": "083AE8C4",
+      "rows": 3,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C6A4": {
+      "name": "083AE8E0",
+      "rows": 4,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C6FE": {
+      "name": "083AE91C",
+      "rows": 4,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C762": {
+      "name": "083AE92C",
+      "rows": 4,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C774": {
+      "name": "083AE93C",
+      "rows": 5,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0807F4BE": {
+      "name": "08737FC8 indexed by 02003FFC->s8",
+      "rows": 8,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 2160,
+      "transitions": 956,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "080A2730": {
+      "name": "087F7894",
+      "rows": 9,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 28,
+      "transitions": 12,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C3B4": {
+      "name": "083AE0E0 job via 080C4FA2 to 08004D98",
+      "rows": 16,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1666,
+      "transitions": 740,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08082E54": {
+      "name": "08738528 six item IDs",
+      "rows": 6,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0808BF04": {
+      "name": "080092CC battle name filtered IDs 0..37",
+      "rows": 5,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 298,
+      "transitions": 132,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0808C006": {
+      "name": "08007940 up to two item names",
+      "rows": 2,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 78,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0807F328": {
+      "name": "08737AAC",
+      "rows": 9,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0807F674": {
+      "name": "08737A88",
+      "rows": 6,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 19,
+      "transitions": 8,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08082EF6": {
+      "name": "08738540",
+      "rows": 2,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 1,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "080A2BB6": {
+      "name": "080A2CB0 flags select from 087F78C8 and 087F7960",
+      "rows": 14,
+      "note": "CPU row dispatch. Direct source or reconstructed pointer vector, selection UI omitted.",
+      "draws": 868,
+      "transitions": 384,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0800FE98": {
+      "name": "costume",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1778,
+      "transitions": 788,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "080102C4": {
+      "name": "fixed_12_items",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 55,
+      "transitions": 24,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08011754": {
+      "name": "inventory",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1537,
+      "transitions": 672,
+      "peak_reserve": 8,
+      "pixel_mismatch": 0
+    },
+    "08014028": {
+      "name": "arte",
+      "rows": 6,
+      "note": "200 level-60 job templates via 080084C8. Default arte sequence only.",
+      "draws": 698,
+      "transitions": 200,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08014080": {
+      "name": "arte_and_blank",
+      "rows": 6,
+      "note": "200 level-60 job templates via 080084C8. Default arte sequence only.",
+      "draws": 1235,
+      "transitions": 414,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "080165E0": {
+      "name": "buy",
+      "rows": 5,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1516,
+      "transitions": 664,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08016658": {
+      "name": "sell",
+      "rows": 5,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1516,
+      "transitions": 664,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "080175D8": {
+      "name": "costume_shop",
+      "rows": 5,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1782,
+      "transitions": 790,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08017EB0": {
+      "name": "change_material",
+      "rows": 9,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1370,
+      "transitions": 606,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08018524": {
+      "name": "costume_book",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1747,
+      "transitions": 776,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "08018D9C": {
+      "name": "character_book",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 145,
+      "transitions": 64,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801911C": {
+      "name": "monster_book",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1225,
+      "transitions": 544,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "080A5050": {
+      "name": "alternate_costume",
+      "rows": 6,
+      "note": "Catalog order, all unlocked, unit quantities and levels. Synthetic memory, not gameplay.",
+      "draws": 1778,
+      "transitions": 788,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    },
+    "0801C654": {
+      "name": "battle_arte_hidden",
+      "rows": 10,
+      "note": "200 level-60 job templates via 080084C8. Default arte sequence only.",
+      "draws": 200,
+      "transitions": 0,
+      "peak_reserve": 0,
+      "pixel_mismatch": 0
+    }
+  },
+  "runtime_scope": "mGBA input routes including controlled inventory/unlock flags. Counts include repeats.",
+  "runtime": {
+    "item": {
+      "entries": 156,
+      "windows": 151,
+      "pages": 654,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "monster": {
+      "entries": 142,
+      "windows": 137,
+      "pages": 598,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "costume": {
+      "entries": 200,
+      "windows": 195,
+      "pages": 842,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "character": {
+      "entries": 22,
+      "windows": 17,
+      "pages": 98,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "buy": {
+      "entries": 7,
+      "windows": 3,
+      "pages": 42,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "sell": {
+      "entries": 18,
+      "windows": 14,
+      "pages": 84,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "clbuy": {
+      "entries": 10,
+      "windows": 6,
+      "pages": 45,
+      "ok": true,
+      "ram_interventions": 0
+    },
+    "clsell": {
+      "entries": 34,
+      "windows": 30,
+      "pages": 150,
+      "ok": true,
+      "ram_interventions": 0
+    },
+    "clmix": {
+      "entries": 156,
+      "windows": 148,
+      "pages": 646,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "clchoose": {
+      "entries": 34,
+      "windows": 30,
+      "pages": 150,
+      "ok": true,
+      "ram_interventions": 0
+    },
+    "buy1": {
+      "entries": 5,
+      "windows": 1,
+      "pages": 35,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "buy2": {
+      "entries": 2,
+      "windows": 1,
+      "pages": 23,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "buy3": {
+      "entries": 13,
+      "windows": 9,
+      "pages": 63,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "sell1": {
+      "entries": 26,
+      "windows": 22,
+      "pages": 114,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "sell2": {
+      "entries": 26,
+      "windows": 22,
+      "pages": 114,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "sell3": {
+      "entries": 86,
+      "windows": 82,
+      "pages": 366,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "item2": {
+      "entries": 18,
+      "windows": 13,
+      "pages": 79,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "item3": {
+      "entries": 26,
+      "windows": 21,
+      "pages": 117,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "item4": {
+      "entries": 87,
+      "windows": 82,
+      "pages": 370,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "item5": {
+      "entries": 26,
+      "windows": 21,
+      "pages": 117,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "sellsparse": {
+      "entries": 13,
+      "windows": 9,
+      "pages": 63,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "itemsparse": {
+      "entries": 12,
+      "windows": 7,
+      "pages": 53,
+      "ok": true,
+      "ram_interventions": 1
+    },
+    "clcook": {
+      "entries": 12,
+      "windows": 7,
+      "pages": 51,
+      "ok": true,
+      "ram_interventions": 0
+    },
+    "clview": {
+      "entries": 34,
+      "windows": 29,
+      "pages": 148,
+      "ok": true,
+      "ram_interventions": 0
+    },
+    "clwear": {
+      "entries": 17,
+      "windows": 12,
+      "pages": 76,
+      "ok": true,
+      "ram_interventions": 0
+    },
+    "clitem": {
+      "entries": 8,
+      "windows": 3,
+      "pages": 47,
+      "ok": true,
+      "ram_interventions": 0
+    }
+  },
+  "comparison_with_shop_only_build": {
+    "before": "41e686fd71a9d941db223c415762f867de0ccabe3e4d76ce9ff70f990c63326c",
+    "after": "9eaeaad9a34a6706fe35efc8156f15e2d3265f3c399f9f33ce19c51e2f9f4d90",
+    "matched": 8878,
+    "changed": 22,
+    "pressed": 5145,
+    "changed_top": 4617,
+    "rows_verified": 18154,
+    "actions": 8873
+  },
+  "shop_bottom_clean_frames": 255,
+  "save": {
+    "kind": "save",
+    "sha256": "9eaeaad9a34a6706fe35efc8156f15e2d3265f3c399f9f33ce19c51e2f9f4d90",
+    "process_runs": 11,
+    "screenshot_matches": 22,
+    "eeprom_exports_byte_identical": true,
+    "normal_saves_roundtrip": true,
+    "suspend_consumed": true,
+    "input_saves_unchanged": true,
+    "input_saves_sha256": {
+      "default": "7a2aabb14c53d893af8cdf174f1656a1f49684f40ee8b0f2d9e13a02df8ea230",
+      "mixed": "f63a0592c4f529f6746aac88edd8b2e0f6a170651d3c13869799e828200d0e7c",
+      "suspend": "3dd036e865b0b1a038f1eb67afc37a549749687f80abdb1d1fdd2f4e850eee66"
+    },
+    "ram_interventions": 0
+  },
+  "fixed_list_columns": [
+    "movements",
+    "selection_p99_frames",
+    "display_max_frames"
+  ],
+  "fixed_lists": {
+    "item": [
+      1560,
+      8,
+      2
+    ],
+    "monster": [
+      1420,
+      7,
+      4
+    ],
+    "costume": [
+      2000,
+      7,
+      3
+    ],
+    "character": [
+      220,
+      17,
+      2
+    ],
+    "buy": [
+      1050,
+      7,
+      2
+    ],
+    "sell": [
+      1080,
+      7,
+      2
+    ]
+  },
+  "not_run": [
+    "Android John GBA Lite",
+    "hardware",
+    "full playthrough",
+    "link",
+    "all inventory combinations"
+  ]
+}

@@ -2,6 +2,12 @@
 
 ![테일즈 오브 더 월드 나리키리 던전 2](logo.png)
 
+**[v1.1g 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g)**
+
+스테비아 의상실에서 옷 변화 재료를 한 페이지씩 넘길 때 멈추는 문제와 일반 아이템 목록에서 긴 이름이 잘리는 문제를 고쳤습니다. 일본어 원본 AN9J에 적용하는 8MiB 누적 패치입니다. [적용 방법과 검증 범위](docs/V11G_PACKAGE.md) · [검증 결과](verification/v1.1g.json)
+
+## 이전 v1.1f 기록
+
 **[v1.1f 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1f)**
 
 만년빙동의 셀시우스, 환상의 섬의 다오스, 시련의 탑의 왈큐레와 대화할 때 이름이 깨지던 문제를 고쳤습니다. 일본어 원본 AN9J에 적용하는 8MiB 누적 패치입니다. [적용 방법과 검증 범위](docs/V11F_PACKAGE.md) · [검증 결과](verification/v1.1f.json)

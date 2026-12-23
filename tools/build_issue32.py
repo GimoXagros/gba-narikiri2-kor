@@ -110,13 +110,13 @@ def overlay(base):
     return bytes(result), records
 
 
-def build(japanese, baseline, corpus, out):
+def emit(japanese, baseline, corpus, out, overlays, target, prefix):
     original = checked_read(japanese, JP)
     before = checked_read(baseline, V11F)
     rows = json.loads(checked_read(corpus, INPUTS["corpus"]))["rows"]
     require(len(original) == len(before) == 0x800000, "Unexpected ROM size")
-    image, writes = integrate(before, [overlay(before)])
-    require(len(image) == len(before) and sha(image) == TARGET, "Candidate differs")
+    image, writes = integrate(before, [patch(before) for patch in overlays])
+    require(len(image) == len(before) and sha(image) == target, "Candidate differs")
     verify_pointers(original, image, rows)
     delta = create_bps(original, image)
     require(apply_bps(original, delta) == image, "Japanese BPS round trip differs")
@@ -127,7 +127,6 @@ def build(japanese, baseline, corpus, out):
     with TemporaryDirectory(dir=out.parent) as tmp:
         package = Path(tmp) / "output"
         package.mkdir()
-        prefix = "Xagros_Narikiri2_KOR_issue32_TEST01"
         (package / (prefix + ".gba")).write_bytes(image)
         (package / (prefix + ".bps")).write_bytes(delta)
         (package / "BUILD_RESULT.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -135,9 +134,17 @@ def build(japanese, baseline, corpus, out):
     return result
 
 
-if __name__ == "__main__":
+def build(japanese, baseline, corpus, out):
+    return emit(japanese, baseline, corpus, out, [overlay], TARGET, "Xagros_Narikiri2_KOR_issue32_TEST01")
+
+
+def main(builder):
     cli = argparse.ArgumentParser(description=__doc__)
     for option in ("japanese", "v11f", "corpus", "out"):
         cli.add_argument("--" + option, required=True, type=Path)
     args = cli.parse_args()
-    print(build(args.japanese, args.v11f, args.corpus, args.out)["rom_sha256"])
+    print(builder(args.japanese, args.v11f, args.corpus, args.out)["rom_sha256"])
+
+
+if __name__ == "__main__":
+    main(build)
