@@ -7,9 +7,10 @@ SPILL = 0x36CB78
 
 def spill_code():
     # Both exhausted paths own the same 20-byte frame and r4 source.
-    # BG0 32x32, char block 3, map 31, VOFS=0: keep row 20 free too.
+    # BG0 32x32, char block 3, map 31, VOFS=0..8: keep row 20 free too.
     # The costume shop later scrolls by two pixels without clearing VRAM.
     # Match the complete tile before looking for a free slot in both maps.
+    # Over budget or scrolled farther, use tile 47 instead of waiting forever.
     code = assemble("""
         ldr r0,cnt
         ldrh r1,[r0]
@@ -18,8 +19,8 @@ def spill_code():
         bne full
         ldr r0,scroll
         ldrb r0,[r0]
-        cmp r0,#0
-        bne full
+        cmp r0,#8
+        bhi full
         ldr r1,[r4,#12]
         ldr r5,tiles
         movs r2,#22
@@ -45,7 +46,7 @@ def spill_code():
         lsls r1,#2
         bl 0x080c5d4a
         ldr r0,map
-        movs r1,#160
+        movs r1,#168
         lsls r1,#2
         bl 0x080c5d4a
         ldr r0,[sp]
@@ -102,7 +103,7 @@ def cache_overlay(base):
         put("job_selector", offset, bytes([old]), bytes([new]))
     return bytes(image), writes
 
-TARGET = "9eaeaad9a34a6706fe35efc8156f15e2d3265f3c399f9f33ce19c51e2f9f4d90"
+TARGET = "f10e4fb0b4b58e4b9c657deb56d897e47746b6569ef38a906889d560c100f5a0"
 
 
 def build(japanese, baseline, corpus, out):
