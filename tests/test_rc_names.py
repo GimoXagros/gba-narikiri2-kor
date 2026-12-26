@@ -32,12 +32,15 @@ class PromptTests(unittest.TestCase):
         cls.font, _ = decompress_lz77_stream(base, 0x37D9E0, 8192)
 
     def draw(self, compact, full, offset=0, pressure=False, *, call=CALL,
-             root=0x02003160, summary=None, live=(), pending=(), scroll=0, future=None, visible_tiles=None):
+             root=0x02003160, summary=None, live=(), pending=(), scroll=0, future=None, visible_tiles=None,
+             previews=None):
         cpu = setup(self.image)
         cpu.mem_write(0x02003FF8, struct.pack('<I', root))
         profile = 0x02003160 + offset
         record = compact.ljust(19, b'\0') + full.ljust(13, b'\0')
         cpu.mem_write(profile, record)
+        if previews:
+            cpu.mem_write(0x02003124, previews)
         if future:
             cpu.mem_write(0x02003160 + 60, future[0])
             cpu.mem_write(0x02003124 + 19, future[1])
@@ -108,7 +111,7 @@ class PromptTests(unittest.TestCase):
                         bg = 0xbb if site == CALL else 0
                         self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                          bytes(b | bg for b in original))
-            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(160, 240))):
+            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(144, 240))):
                 self.assertEqual(self.draw(b'a', b'\x82\x81', call=site, **options)[1][0], 81)
 
     def test_scan_skips_pinned_last_row_and_pending_last_cell(self):
@@ -178,6 +181,39 @@ class PromptTests(unittest.TestCase):
                 self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                  bytes(b | bg for b in raw))
 
+    def test_twelve_legacy_codes_keep_both_aliases_and_six_live_letters(self):
+        # 94 + 48 in the maps, 24 distinct references in the two previews.
+        # The first six letters occupy six of the remaining eight RC6 slots.
+        first = [172, 173, 174, 175, 236, 237]
+        legacy = [*range(160, 172), *range(224, 236)]
+        for shift in (b"", b"\x12"):
+            previews = b"".join((shift + bytes(range(b, b + 6))).ljust(19, b"\0")
+                                for b in (0xD0, 0xD6))
+            for site in (0xEDB6, 0xF3CE, CALL):
+                cpu, ids = self.draw(b"ghijkl", "ｇｈｉｊｋｌ".encode("cp932"), call=site,
+                                     pressure="exhausted", live=first, pending=range(176, 224),
+                                     previews=previews, visible_tiles={t: bytes([t])*32 for t in first})
+                self.assertEqual(cpu.mem_read(0x02003124, 38), previews)
+                for tile in legacy:
+                    self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32), bytes(32))
+                for index, tile in enumerate(ids[:6], 87):
+                    raw = self.font[index*32:(index+1)*32]
+                    bg = 0xBB if site == CALL else 0
+                    self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
+                                     bytes(b | bg for b in raw))
+
+    def test_last_bank_skips_both_maps_and_future_keyboard_cells(self):
+        for b in range(0xC0, 0xD0):
+            tile = b - 48
+            busy = [t for t in range(160, 240) if t != b + 16]
+            live = [t for t in range(144, 160) if t != tile][:13]
+            expected = sorted(set(range(144, 160)) - {tile} - set(live))
+            cpu, ids = self.draw(b"ab", "ａｂ".encode("cp932"), pressure="exhausted",
+                                 live=live, pending=busy, future=(bytes([b]), b""))
+            self.assertEqual(ids[:2], expected)
+            for reserved in (tile, b + 16):
+                self.assertEqual(cpu.mem_read(0x0600C000 + reserved * 32, 32), bytes(32))
+
     def test_both_legacy_modes_are_pinned_before_drawing_second_name(self):
         # D0..DF select 160..175, or 224..239 when the shift flag is set.
         for b in range(0xD0, 0xE0):
@@ -196,11 +232,11 @@ class PromptTests(unittest.TestCase):
         full = "ａｂ".encode("cp932") + bytes.fromhex("92898c5e") + "ｃｄ".encode("cp932")
         for site in (*DIRECT, CALL):
             ref, normal = self.draw(compact, full, call=site)
-            for first in (160, 168, 176, 192, 200, 208, 224):
-                # 94 stock + 64 reserve pins. Twelve additional cells are
+            for first in (144, 160, 168, 176, 192, 200, 208, 224):
+                # 94 stock + 80 reserve pins. Twelve additional cells are
                 # the two outgoing names. Four free cells alone cannot fit six.
                 live = range(first, first + 12)
-                pending = sorted(set(range(160, 240)) - set(range(first, first + 16)))
+                pending = sorted(set(range(144, 240)) - set(range(first, first + 16)))
                 glyphs = [bytes(ref.mem_read(0x0600C000 + i * 32, 32)) for i in normal[:6]]
                 cpu, ids = self.draw(compact, full, pressure="exhausted", call=site,
                                      live=live, pending=pending,
@@ -213,7 +249,7 @@ class PromptTests(unittest.TestCase):
         # Simulate a still-visible previous frame. Reject an almost identical
         # tile at every possible word offset before accepting the next one.
         from rc_names import MATCH
-        for end in (162, 176, 192, 208, 224, 240):
+        for end in (146, 162, 176, 192, 208, 224, 240):
             cpu = setup(self.image)
             original = bytes(range(32))
             cpu.mem_write(0x02010000, original)

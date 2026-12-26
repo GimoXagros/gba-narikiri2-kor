@@ -393,7 +393,7 @@ def color_code():
 
 
 def scan_code():
-    # Both banks are aligned to 32. An OR lacking a required bit rules
+    # All banks are aligned to 32. An OR lacking a required bit rules
     # out the entire group, even if map entries carry palette/flip bits.
     code = assemble(f"""
         push {{r4-r7,lr}}
@@ -448,6 +448,7 @@ def scan_code():
         raise ValueError("Name scan extent changed")
     # COPY returns directly through the saved ALLOC frame.
     copy = assemble("""
+        adds r1,r1,r2
         ldmia r4!,{r2,r3,r5,r6}
         stmia r1!,{r2,r3,r5,r6}
         ldmia r4!,{r2,r3,r5,r6}
@@ -477,7 +478,7 @@ def match_code():
         movs r0,r2
         bx lr
     miss:
-        cmp r2,#160
+        cmp r2,#144
         bne tile
         bx lr
     """, MATCH)
@@ -488,10 +489,15 @@ def match_code():
 def reserve_code():
     # Only after 416..447 are busy. Pin possible %h/0x12 references
     # in both records and previews, including names drawn later.
-    # The unshifted D0..DF path also uses 160..175. Pin both
-    # interpretations, even for the next name. Never touch icons 240..255.
+    # After 224..239 wrap to 128, masking the lower half. Keep both
+    # possible tiles (byte+16 and byte-48), including C0..DF in old saves.
+    # Return the actual aligned bank in r5 alongside its bitmap in r0.
     code = assemble(f"""
-        push {{r4-r6,lr}}
+        push {{r3,r4,r6,lr}}
+        cmp r5,#224
+        bls bank
+        movs r5,#128
+    bank:
         ldr r0,player
         ldr r1,[r0]
         ldr r0,summary
@@ -499,31 +505,32 @@ def reserve_code():
         movs r4,#38
         bl pin
         movs r0,r1
-        movs r4,#19
-        bl pin
+        bl profile
         adds r0,#41
-        movs r4,#19
-        bl pin
-        movs r0,#0
-        mvns r0,r0
+        bl profile
+        mvns r0,r4
+        lsrs r0,r0,#16
+        cmp r5,#128
+        beq mask
         cmp r5,#224
         bne marked
         lsls r0,r0,#16
+    mask:
         orrs r6,r0
     marked:
         movs r0,r6
         bl {ROM + SCAN}
-        pop {{r4-r6,pc}}
+        pop {{r3,r4,r6,pc}}
+    profile:
+        movs r4,#19
     pin:
         ldrb r2,[r0]
         adds r2,#16
         subs r2,r2,r5
         cmp r2,#32
         blo mark
-        cmp r5,#160
-        bne skip
         subs r2,#64
-        cmp r2,#16
+        cmp r2,#32
         bhs skip
     mark:
         movs r3,#1
@@ -545,7 +552,7 @@ def reserve_code():
 def alloc_code():
     # replace saves a bank and its bitmap in the first two stack words.
     # Two 16-byte saves and the 32-byte local tile put them at +64/+68.
-    # Only fall back to the per-glyph allocator after all four scans.
+    # Scan 416, 160, 192, 224, then 128. RESERVE wraps 256 to 128.
     code = assemble(f"""
         push {{r4-r6,lr}}
         movs r4,r0
@@ -571,9 +578,16 @@ def alloc_code():
         adds r2,#1
         lsls r1,r1,#1
         bne loop
+        cmp r5,#128
+        beq full
         cmp r5,#224
-        blo extend
-        bhi emergency
+        bls extend
+        movs r5,#128
+    extend:
+        adds r5,#32
+        bl {ROM + RESERVE}
+        b choose
+    full:
         str r5,[sp,#64]
         str r0,[sp,#68]
         movs r2,#240
@@ -583,12 +597,6 @@ def alloc_code():
         movs r0,r4
         bl 0x080c5ba8
         b done
-    emergency:
-        movs r5,#128
-    extend:
-        adds r5,#32
-        bl {ROM + RESERVE}
-        b choose
     found:
         orrs r0,r1
         str r5,[sp,#64]
@@ -596,7 +604,6 @@ def alloc_code():
         movs r0,r2
         lsls r1,r2,#5
         ldr r2,tiles
-        adds r1,r1,r2
         bl {ROM + COPY}
     fail:
         movs r0,#47
