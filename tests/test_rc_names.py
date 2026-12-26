@@ -33,7 +33,7 @@ class PromptTests(unittest.TestCase):
 
     def draw(self, compact, full, offset=0, pressure=False, *, call=CALL,
              root=0x02003160, summary=None, live=(), pending=(), scroll=0, future=None, visible_tiles=None,
-             previews=None):
+             previews=None, stock_calls=None):
         cpu = setup(self.image)
         cpu.mem_write(0x02003FF8, struct.pack('<I', root))
         profile = 0x02003160 + offset
@@ -73,6 +73,10 @@ class PromptTests(unittest.TestCase):
                            (arm.UC_ARM_REG_R2, profile),
                            (arm.UC_ARM_REG_SP, 0x03007E00)):
             cpu.reg_write(reg, value)
+        if stock_calls is not None:
+            from unicorn import UC_HOOK_CODE
+            cpu.hook_add(UC_HOOK_CODE, lambda c, pc, size, user: stock_calls.append(pc),
+                         begin=0x080C5BA8, end=0x080C5BA8)
         cpu.emu_start((ROM + call) | 1, ROM + call + 4, count=500_000)
         self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_PC), ROM + call + 4)
         self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_SP), 0x03007E00)
@@ -111,7 +115,7 @@ class PromptTests(unittest.TestCase):
                         bg = 0xbb if site == CALL else 0
                         self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                          bytes(b | bg for b in original))
-            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(144, 240))):
+            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(120, 240))):
                 self.assertEqual(self.draw(b'a', b'\x82\x81', call=site, **options)[1][0], 81)
 
     def test_scan_skips_pinned_last_row_and_pending_last_cell(self):
@@ -202,12 +206,51 @@ class PromptTests(unittest.TestCase):
                     self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                      bytes(b | bg for b in raw))
 
+    def test_every_rc7_overflow_count_and_live_previous_pair(self):
+        # 94 stock tiles, up to 96 RC7 reserves, then the previous 12 cells.
+        # Render both names and keep the first one visible to the second.
+        for site in (*DIRECT, CALL):
+            for occupied in (*range(179, 191), 202):
+                pending = list(range(144, 240))[:occupied-94]
+                live = list(range(120, 120 + max(0, occupied - 190)))
+                written = {}
+                for raw in (b"opqrst", b"uvwxyz"):
+                    full = "".join(chr(b + 0xFEE0) for b in raw).encode("cp932")
+                    cpu, ids = self.draw(raw, full, call=site, pressure="exhausted",
+                                         live=live, pending=pending, visible_tiles=written)
+                    for tile, letter in zip(ids, raw):
+                        self.assertIn(tile, range(120, 240))
+                        self.assertNotIn(tile, pending)
+                        self.assertNotIn(tile, live)
+                        start = (letter - 16) * 32
+                        expected = bytes(b | (0xBB if site == CALL else 0)
+                                         for b in self.font[start:start+32])
+                        self.assertEqual(cpu.mem_read(0x0600C000 + 32*tile, 32), expected)
+                        written[tile] = expected
+                        live.append(tile)
+                self.assertEqual(len(written), 12)
+
+    def test_direct_private_glyphs_skip_failed_stock_allocations(self):
+        compact = bytes.fromhex("7f0d167f0503") * 3
+        full = bytes.fromhex("92898c5e") * 3
+        for site in DIRECT:
+            normal, busy = [], []
+            ref, tiles = self.draw(compact, full, call=site, stock_calls=normal)
+            cpu, ids = self.draw(compact, full, call=site, pressure="exhausted",
+                                 pending=range(144, 240), stock_calls=busy)
+            self.assertTrue(normal)
+            self.assertEqual(busy, [])
+            self.assertEqual(ids[6:], [16, 16])
+            for old, new in zip(tiles[:6], ids[:6]):
+                self.assertEqual(cpu.mem_read(0x0600C000 + 32 * new, 32),
+                                 ref.mem_read(0x0600C000 + 32 * old, 32))
+
     def test_last_bank_skips_both_maps_and_future_keyboard_cells(self):
-        for b in range(0xC0, 0xD0):
+        for b in range(0xA8, 0xD0):
             tile = b - 48
             busy = [t for t in range(160, 240) if t != b + 16]
-            live = [t for t in range(144, 160) if t != tile][:13]
-            expected = sorted(set(range(144, 160)) - {tile} - set(live))
+            live = [t for t in range(120, 160) if t != tile][:37]
+            expected = sorted(set(range(120, 160)) - {tile} - set(live))
             cpu, ids = self.draw(b"ab", "ａｂ".encode("cp932"), pressure="exhausted",
                                  live=live, pending=busy, future=(bytes([b]), b""))
             self.assertEqual(ids[:2], expected)
@@ -232,11 +275,11 @@ class PromptTests(unittest.TestCase):
         full = "ａｂ".encode("cp932") + bytes.fromhex("92898c5e") + "ｃｄ".encode("cp932")
         for site in (*DIRECT, CALL):
             ref, normal = self.draw(compact, full, call=site)
-            for first in (144, 160, 168, 176, 192, 200, 208, 224):
-                # 94 stock + 80 reserve pins. Twelve additional cells are
+            for first in (120, 128, 144, 160, 168, 176, 192, 200, 208, 224):
+                # 94 stock + 104 reserve pins. Twelve additional cells are
                 # the two outgoing names. Four free cells alone cannot fit six.
                 live = range(first, first + 12)
-                pending = sorted(set(range(144, 240)) - set(range(first, first + 16)))
+                pending = sorted(set(range(120, 240)) - set(range(first, first + 16)))
                 glyphs = [bytes(ref.mem_read(0x0600C000 + i * 32, 32)) for i in normal[:6]]
                 cpu, ids = self.draw(compact, full, pressure="exhausted", call=site,
                                      live=live, pending=pending,
@@ -249,7 +292,7 @@ class PromptTests(unittest.TestCase):
         # Simulate a still-visible previous frame. Reject an almost identical
         # tile at every possible word offset before accepting the next one.
         from rc_names import MATCH
-        for end in (146, 162, 176, 192, 208, 224, 240):
+        for end in (122, 130, 146, 162, 176, 192, 208, 224, 240):
             cpu = setup(self.image)
             original = bytes(range(32))
             cpu.mem_write(0x02010000, original)

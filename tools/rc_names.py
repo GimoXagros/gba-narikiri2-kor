@@ -10,6 +10,7 @@ from strict_unit_codec import decode_parts
 CALL = 0x8021A
 PROMPT, TILE = 0x34E974, 0x370640
 FIRST, SECOND = 0x353DDC, 0x36FC40
+DIRECT_STAGE = 0x34D9C0
 MENU, SUMMARY = 0x36ED24, 0x351578
 DIRECT = {0xEDB6: "name_menu_call", 0xF3CE: "name_status_call", 0x12C64: "name_save_call"}
 REPLACE = PROMPT + 42
@@ -25,10 +26,13 @@ def menu_code():
     # cursor before drawing because the formatter advances the descriptor.
     code = assemble(f"""
         push {{r3-r7,lr}}
+        push {{r0-r3}}
         movs r4,r1
         ldrb r5,[r0,#4]
         ldrb r6,[r0,#5]
-        bl {ROM + DRAW}
+        ldrb r1,[r0,#7]
+        cmp r1,#13
+        bne done
         cmp r5,#26
         bhi done
         cmp r6,#19
@@ -53,6 +57,87 @@ def menu_code():
         beq done
         movs r4,r0
     ready:
+        pop {{r0-r3}}
+        bl {ROM + DIRECT_STAGE}
+        pop {{r3-r7,pc}}
+    done:
+        pop {{r0-r3}}
+        bl {ROM + DRAW}
+        pop {{r3-r7,pc}}
+        .balign 4,0
+    profile: .word 0x02003ff8
+    palette: .word 0x0300145a
+    active: .word 0x02003160
+    """, MENU)
+    validate_thumb(code, 3)
+    return code
+
+
+def direct_stage_code():
+    # Avoid two allocation passes for private glyphs under pressure.
+    # Keep the original formatter for light loads and non-name formats.
+    code = assemble(f"""
+        push {{r3,lr}}
+        sub sp,#8
+        push {{r0-r3}}
+        bl {ROM + CHECK}
+        cmp r0,#0
+        bne raw
+        ldr r0,scroll
+        ldrb r0,[r0]
+        cmp r0,#8
+        bhi raw
+        movs r7,r5
+        movs r5,#208
+        lsls r5,r5,#1
+        movs r0,#0
+        bl {ROM + SCAN}
+        movs r5,r7
+        movs r1,#16
+    count:
+        subs r2,r0,#1
+        ands r0,r2
+        beq raw
+        subs r1,#1
+        bne count
+        add r7,sp,#16
+        movs r0,r4
+        movs r1,#0
+    loop:
+        ldrb r2,[r0]
+        cmp r2,#0
+        beq finish
+        cmp r1,#6
+        bhs raw
+        cmp r2,#127
+        bne ascii
+        push {{r0,r1}}
+        bl 0x080c5800
+        adds r2,r0,#1
+        pop {{r0,r1}}
+        beq raw
+        adds r0,#2
+        movs r2,#63
+        b emit
+    ascii:
+        cmp r2,#37
+        beq raw
+        cmp r2,#32
+        blo raw
+        cmp r2,#126
+        bhi raw
+    emit:
+        strb r2,[r7,r1]
+        adds r0,#1
+        adds r1,#1
+        b loop
+    finish:
+        strb r2,[r7,r1]
+        str r7,[sp,#4]
+    raw:
+        pop {{r0-r3}}
+        bl {ROM + DRAW}
+        add sp,#8
         lsls r6,r6,#5
         adds r6,r6,r5
         lsls r6,r6,#1
@@ -61,15 +146,12 @@ def menu_code():
         movs r5,r4
         adds r5,#19
         bl {ROM + REPLACE}
-    done:
-        pop {{r3-r7,pc}}
+        pop {{r3,pc}}
         .balign 4,0
-    profile: .word 0x02003ff8
-    palette: .word 0x0300145a
+    scroll: .word 0x03003358
     shadow: .word 0x03000058
-    active: .word 0x02003160
-    """, MENU)
-    validate_thumb(code, 4)
+    """, DIRECT_STAGE)
+    validate_thumb(code, 2)
     return code
 
 
@@ -478,7 +560,7 @@ def match_code():
         movs r0,r2
         bx lr
     miss:
-        cmp r2,#144
+        cmp r2,#120
         bne tile
         bx lr
     """, MATCH)
@@ -489,14 +571,17 @@ def match_code():
 def reserve_code():
     # Only after 416..447 are busy. Pin possible %h/0x12 references
     # in both records and previews, including names drawn later.
-    # After 224..239 wrap to 128, masking the lower half. Keep both
-    # possible tiles (byte+16 and byte-48), including C0..DF in old saves.
+    # Leave two pairs of six-cell names at 120..143 for a full transition.
+    # A0..DF can refer to either byte+16 or byte-48. Never reserve ASCII
+    # (notably p..z) or the 7F token as if it were a shifted legacy glyph.
+    # Outside the bank the second shift is 32..111 or negative (low
+    # byte >= 144), so register LSL returns zero without another branch.
     # Return the actual aligned bank in r5 alongside its bitmap in r0.
     code = assemble(f"""
         push {{r3,r4,r6,lr}}
         cmp r5,#224
         bls bank
-        movs r5,#128
+        movs r5,#96
     bank:
         ldr r0,player
         ldr r1,[r0]
@@ -509,8 +594,8 @@ def reserve_code():
         adds r0,#41
         bl profile
         mvns r0,r4
-        lsrs r0,r0,#16
-        cmp r5,#128
+        lsrs r0,r0,#8
+        cmp r5,#96
         beq mask
         cmp r5,#224
         bne marked
@@ -525,13 +610,13 @@ def reserve_code():
         movs r4,#19
     pin:
         ldrb r2,[r0]
+        cmp r2,#160
+        blo skip
         adds r2,#16
         subs r2,r2,r5
         cmp r2,#32
         blo mark
         subs r2,#64
-        cmp r2,#32
-        bhs skip
     mark:
         movs r3,#1
         lsls r3,r2
@@ -552,7 +637,7 @@ def reserve_code():
 def alloc_code():
     # replace saves a bank and its bitmap in the first two stack words.
     # Two 16-byte saves and the 32-byte local tile put them at +64/+68.
-    # Scan 416, 160, 192, 224, then 128. RESERVE wraps 256 to 128.
+    # Scan 416, 160, 192, 224, 96, 128. RESERVE wraps 256 to 96.
     code = assemble(f"""
         push {{r4-r6,lr}}
         movs r4,r0
@@ -670,6 +755,14 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
     letters = masks(font)
     book = unpack_tree(base[0xBA26C:0xBC6CC])
     owners = {o["reclaim_start"]: o for o in manifest()["owners"]}
+    # D07443 is still a live full-text slot. Only its aligned post-EOS
+    # tail in the pinned v1.1g image belongs to this overlay.
+    if DIRECT_STAGE in owners:
+        raise ValueError("Duplicate direct stage owner")
+    owners[DIRECT_STAGE] = dict(
+        start=0x34D934, storage=0x7F4868, encoded_used=137, reclaim_end=0x34DA57,
+        prefix_sha256="a7b62a046a60649d3c966e0ff9d0c0055d04144563dfd70eb02a64aaf25d466e",
+        suffix_before_sha256="32aa1e5bc7f186fd63d8cf4891ae04ed23e1a68b2334e29107196a8cf28476af")
     # Protect the existing compact setup, NPC helper, wrap and getter.
     tails = {
         MATCH: (0x36D538, "6d8706ff86841baa264eb1326c1a2289965ed26abf32df90ac4a1b14e362fd55",
@@ -695,6 +788,7 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
         ("name_a_m", FIRST, letters[:104]),
         ("name_n_z", SECOND, letters[104:]),
         ("name_direct", MENU, menu_code()),
+        ("name_direct_stage", DIRECT_STAGE, direct_stage_code()),
         ("name_summary", SUMMARY, summary_code() + check_code()),
         ("name_alloc", ALLOC, alloc_code()),
         ("name_scan", SCAN, scan_code()),
@@ -725,13 +819,18 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
                 # exactly at the original aligned suffix boundary.
                 owner = dict(owner, encoded_used=96, prefix_sha256=
                              "8aa28c5d36fb4429aa714d6e30daa1530c88e370af2a04613d5046d90cb6c63f")
+            approved = checked_writes([dict(start=at, end=end)])
+            if at == DIRECT_STAGE:
+                if approved or at % 4 or end % 2 or not at < end <= owner["reclaim_end"]:
+                    raise ValueError("Invalid direct stage extent")
+            elif approved != [(at, end)]:
+                raise ValueError("Unregistered suffix for " + name)
             start, ptr = owner["start"], owner["storage"]
             prefix = base[start:boundary]
             _, used = decode_parts(prefix, book, 283, 1, 1, allow_suffix=True)
             if (base[ptr:ptr+4] != (ROM + start).to_bytes(4, "little")
                     or sha(prefix) != owner["prefix_sha256"] or used != owner["encoded_used"]
-                    or sha(base[at:owner["reclaim_end"]]) != owner["suffix_before_sha256"]
-                    or checked_writes([dict(start=at, end=end)]) != [(at, end)]):
+                    or sha(base[at:owner["reclaim_end"]]) != owner["suffix_before_sha256"]):
                 raise ValueError("Unsafe dialogue suffix for " + name)
         image[at:end] = data
         records.append(dict(owner=name, offset=at, end=end,

@@ -30,4 +30,4 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(result["readback"], dict(streams=10369, fixed_names=2,
                                                       variant_rows=14, starts=9433, changed=0))
             self.assertEqual(result["patch_sha256"],
-                             "8a2e47f4ed8142bdb73eea5ca835a6513afb461dc04e4f60fd45e9d168218622")
+                             "e204fd7ae18e281c103711c126efaddb7ce42275d9dc8182097dbf6b7d1ea789")

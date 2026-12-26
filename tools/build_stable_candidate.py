@@ -16,7 +16,7 @@ from strict_packed_tree import unpack_tree
 from strict_unit_codec import decode_parts
 
 PATCH = "48ad8ae53892d6b086887add570a89d8f0d7e388fa6a358605d0498121d25ef2"
-TARGET = "64972a045c79330a7cf22c83c0cbf38262cebea6e19ca344a9d02b66af47f3a7"
+TARGET = "a73ac614431709ab08d6b13508fef460912c3c6e3104fd07ad3ed5fef6e456b3"
 STEM = "Xagros_Narikiri2_KOR_stable-test"
 
 
@@ -65,6 +65,16 @@ def build(inputs, patch, out):
     rows = json.loads(checked_read(inputs / "reviewed-dialogue-data.json", INPUTS["corpus"]))["rows"]
     link = json.loads(checked_read(inputs / "LINK.json", INPUTS["link"]))
     components = json.loads(checked_read(inputs / "BUILD.json", INPUTS["components"]))
+    # Only D07443 owns the extra stage. Verify the original slot and
+    # reject any new alias, live bytes or prior patch in its tail.
+    lo, hi = rc_names.DIRECT_STAGE, 0x34DA57
+    overlap = [r for r in rows if (start := int(r["original_start"], 16)) < hi
+               and start + r["original_slot_bytes"] > lo]
+    require(len(overlap) == 1 and overlap[0]["binding_id"] == "D07443:007F4868"
+            and overlap[0]["category"] == "full_text" and int(overlap[0]["variant_selection"]) == 1
+            and int(overlap[0]["original_start"], 16) == 0x34D934
+            and overlap[0]["original_slot_bytes"] == 291 and jp[lo:hi] == base[lo:hi],
+            "Unexpected direct stage owner")
     image, writes = integrate(base, [mod.overlay(base) for mod in (rc_perf, rc_jp, rc_names)])
     require(sha(image) == TARGET and len(image) == len(jp), "Candidate drift")
     with TemporaryDirectory(dir=out.parent) as tmp:
