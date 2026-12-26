@@ -33,12 +33,14 @@ class PromptTests(unittest.TestCase):
 
     def draw(self, compact, full, offset=0, pressure=False, *, call=CALL,
              root=0x02003160, summary=None, live=(), pending=(), scroll=0, future=None, visible_tiles=None,
-             previews=None, stock_calls=None):
+             previews=None, stock_calls=None, first=None):
         cpu = setup(self.image)
         cpu.mem_write(0x02003FF8, struct.pack('<I', root))
         profile = 0x02003160 + offset
         record = compact.ljust(19, b'\0') + full.ljust(13, b'\0')
         cpu.mem_write(profile, record)
+        if first:
+            cpu.mem_write(0x02003160, first)
         if previews:
             cpu.mem_write(0x02003124, previews)
         if future:
@@ -149,7 +151,7 @@ class PromptTests(unittest.TestCase):
                         bg = 0xbb if site == CALL else 0
                         self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                          bytes(b | bg for b in original))
-            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(120, 240))):
+            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(81, 240))):
                 self.assertEqual(self.draw(b'a', b'\x82\x81', call=site, **options)[1][0], 81)
 
     def test_scan_skips_pinned_last_row_and_pending_last_cell(self):
@@ -240,11 +242,11 @@ class PromptTests(unittest.TestCase):
                     self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                      bytes(b | bg for b in raw))
 
-    def test_every_rc7_overflow_count_and_live_previous_pair(self):
-        # 94 stock tiles, up to 96 RC7 reserves, then the previous 12 cells.
+    def test_pressure_through_full_pool_with_previous_pair(self):
+        # Keep the old bank order through 202. From 203 we need the keyboard.
         # Render both names and keep the first one visible to the second.
         for site in (*DIRECT, REFRESH, CALL):
-            for occupied in (*range(179, 191), 202):
+            for occupied in range(179, 215):
                 pending = list(range(144, 240))[:occupied-94]
                 live = list(range(120, 120 + max(0, occupied - 190)))
                 written = {}
@@ -253,7 +255,7 @@ class PromptTests(unittest.TestCase):
                     cpu, ids = self.draw(raw, full, call=site, pressure="exhausted",
                                          live=live, pending=pending, visible_tiles=written)
                     for tile, letter in zip(ids, raw):
-                        self.assertIn(tile, range(120, 240))
+                        self.assertIn(tile, range(120 if occupied <= 202 else 81, 240))
                         self.assertNotIn(tile, pending)
                         self.assertNotIn(tile, live)
                         start = (letter - 16) * 32
@@ -321,6 +323,34 @@ class PromptTests(unittest.TestCase):
                 self.assertTrue(set(ids[:6]).intersection(live))
                 for i, data in enumerate(glyphs):
                     self.assertEqual(cpu.mem_read(0x0600C000 + 32 * ids[i], 32), data)
+
+    def test_saturated_pair_borrows_only_idle_keyboard_cells(self):
+        # All 214 normal tiles are busy. Leave exactly 12 spill cells after
+        # both maps, the current names, and two future save names.
+        previews = b'mnopqr'.ljust(19, b'\0') + bytes(range(0xA0, 0xA6)).ljust(19, b'\0')
+        protected = set(range(81, 99)) | set(range(112, 118))
+        for site in (*DIRECT, REFRESH, CALL):
+            pending = [*range(120, 240), 99, 100]
+            # A preview updates its own summary. Keep its previous cells live.
+            if site == 0x12C64:
+                pending.extend([*range(93, 99), *range(112, 118)])
+            live = [101]
+            written = {}
+            for name in (b'abcdef', b'ghijkl'):
+                full = ''.join(chr(0xFEE0 + b) for b in name).encode('cp932')
+                cpu, ids = self.draw(name, full, 60 if written else 0, 'exhausted', call=site,
+                                     first=b'abcdef' if written else None, previews=previews,
+                                     future=(b'ghijkl', previews[19:]), live=live, pending=pending,
+                                     visible_tiles=written)
+                for b, tile in zip(name, ids):
+                    self.assertIn(tile, set(range(81, 120)) - protected - set(live) - set(pending))
+                    glyph = bytes(cpu.mem_read(0x0600C000 + 32 * tile, 32))
+                    start = (b - 16) * 32
+                    self.assertEqual(glyph, bytes(x | (0xbb if site == CALL else 0)
+                                                  for x in self.font[start:start+32]))
+                    written[tile] = glyph
+                    live.append(tile)
+            self.assertEqual(len(written), 12)
 
     def test_redraw_reuses_only_a_complete_match(self):
         # Simulate a still-visible previous frame. Reject an almost identical

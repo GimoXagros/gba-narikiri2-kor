@@ -18,7 +18,7 @@ SPEAKERS = (
 EVENT, SPEAKER = 0x98930, 0x9A42C
 PROMPT, TILE = 0x34E974, 0x370640
 FIRST, SECOND = 0x353DDC, 0x36FC40
-DIRECT_STAGE = 0x34D9C0
+DIRECT_STAGE, SPILL = 0x34D9C0, 0x34F018
 MENU, SUMMARY = 0x36ED24, 0x351578
 DIRECT = {0xEDB6: "name_menu_call", 0xF3CE: "name_status_call",
           0x12C64: "name_save_call", 0x13B46: "name_skill_call"}
@@ -607,7 +607,7 @@ def match_code():
         movs r0,r2
         bx lr
     miss:
-        cmp r2,#120
+        cmp r2,#81
         bne tile
         bx lr
     """, MATCH)
@@ -681,10 +681,77 @@ def reserve_code():
     return code
 
 
+def spill_code():
+    # The keyboard loader restores its font on entry. Borrow only unreferenced
+    # cells between visits. A name can use ASCII/Korean keys (b-16) or unshifted
+    # kana (b-48) without going through ALLOC. Protect even the other player
+    # and preview that have not been drawn yet, as well as both tilemaps.
+    # Mask 120..127 and 64..80 out of the two aligned scans. Z clear returns
+    # a free bank to ALLOC. Z set returns the original allocator's result.
+    code = assemble(f"""
+        push {{r4,lr}}
+        movs r5,#96
+        movs r6,#255
+        lsls r6,r6,#24
+    bank:
+        ldr r0,summary
+        movs r1,#38
+        bl pin
+        ldr r0,profile
+        ldr r0,[r0]
+        movs r1,#19
+        bl pin
+        adds r0,#41
+        movs r1,#19
+        bl pin
+        movs r0,r6
+        bl {ROM + SCAN}
+        adds r1,r0,#1
+        bne done
+        cmp r5,#64
+        beq exhausted
+        movs r5,#64
+        lsrs r6,r0,#15
+        b bank
+    exhausted:
+        ldr r0,[sp]
+        bl 0x080c5ba8
+        cmp r0,r0
+    done:
+        pop {{r4,pc}}
+    pin:
+        ldrb r2,[r0]
+        cmp r2,#160
+        bhs kana
+        cmp r2,#127
+        bhs skip
+        subs r2,#16
+        b mark
+    kana:
+        subs r2,#48
+    mark:
+        subs r2,r2,r5
+        movs r3,#1
+        lsls r3,r2
+        orrs r6,r3
+    skip:
+        adds r0,#1
+        subs r1,#1
+        bne pin
+        bx lr
+        .balign 4,0
+    summary: .word 0x02003124
+    profile: .word 0x02003ff8
+    """, SPILL)
+    validate_thumb(code, 2)
+    return code
+
+
 def alloc_code():
     # replace saves a bank and its bitmap in the first two stack words.
     # Two 16-byte saves and the 32-byte local tile put them at +64/+68.
-    # Scan 416, 160, 192, 224, 96, 128. RESERVE wraps 256 to 96.
+    # RESERVE wraps 256 to 96. Only after exact matching fails, try the
+    # keyboard subset. Exhausting a borrowed bank rechecks the regular tail.
     code = assemble(f"""
         push {{r4-r6,lr}}
         movs r4,r0
@@ -726,8 +793,8 @@ def alloc_code():
         ldr r1,tiles
         bl {ROM + MATCH}
         bne done
-        movs r0,r4
-        bl 0x080c5ba8
+        bl {ROM + SPILL}
+        bne choose
         b done
     found:
         orrs r0,r1
@@ -813,6 +880,12 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
         start=0x34D934, storage=0x7F4868, encoded_used=137, reclaim_end=0x34DA57,
         prefix_sha256="a7b62a046a60649d3c966e0ff9d0c0055d04144563dfd70eb02a64aaf25d466e",
         suffix_before_sha256="32aa1e5bc7f186fd63d8cf4891ae04ed23e1a68b2334e29107196a8cf28476af")
+    if SPILL in owners:
+        raise ValueError("Duplicate keyboard spill owner")
+    owners[SPILL] = dict(
+        start=0x34EFC0, storage=0x7F4144, encoded_used=85, reclaim_end=0x34F091,
+        prefix_sha256="00d8e6e70eb3405eaf5e8762b210c8908a17796d9fcdd4e4ac6b7e77176d7d31",
+        suffix_before_sha256="5be58a4a0a06a2da724803e2578b152d5ad6d06a6843e013bd0e2991d2efca5b")
     # Protect the existing compact setup, NPC helper, wrap and getter.
     tails = {
         MATCH: (0x36D538, "6d8706ff86841baa264eb1326c1a2289965ed26abf32df90ac4a1b14e362fd55",
@@ -844,6 +917,7 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
         ("name_direct_stage", DIRECT_STAGE, direct_stage_code()),
         ("name_summary", SUMMARY, summary_code() + check_code()),
         ("name_alloc", ALLOC, alloc_code()),
+        ("name_keyboard_spill", SPILL, spill_code()),
         ("name_scan", SCAN, scan_code()),
         ("name_color", COLOR, color_code()),
         ("name_match", MATCH, match_code()),
@@ -880,9 +954,9 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
                 owner = dict(owner, encoded_used=96, prefix_sha256=
                              "8aa28c5d36fb4429aa714d6e30daa1530c88e370af2a04613d5046d90cb6c63f")
             approved = checked_writes([dict(start=at, end=end)])
-            if at == DIRECT_STAGE:
+            if at in (DIRECT_STAGE, SPILL):
                 if approved or at % 4 or end % 2 or not at < end <= owner["reclaim_end"]:
-                    raise ValueError("Invalid direct stage extent")
+                    raise ValueError("Invalid name helper extent")
             elif approved != [(at, end)]:
                 raise ValueError("Unregistered suffix for " + name)
             start, ptr = owner["start"], owner["storage"]
