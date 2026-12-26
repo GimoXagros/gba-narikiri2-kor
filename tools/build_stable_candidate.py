@@ -16,7 +16,7 @@ from strict_packed_tree import unpack_tree
 from strict_unit_codec import decode_parts
 
 PATCH = "48ad8ae53892d6b086887add570a89d8f0d7e388fa6a358605d0498121d25ef2"
-TARGET = "30401fa950da2ccafd06917456fba91aae1aa42e34c953b45b6ece0f7ad7d1a4"
+TARGET = "815b0adbf1471a803d2c4ebeeb3342b8edf346a4f80b3d08f28cc96201a87674"
 STEM = "Xagros_Narikiri2_KOR_stable-test"
 
 

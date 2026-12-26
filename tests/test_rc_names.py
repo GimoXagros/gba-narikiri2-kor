@@ -32,7 +32,7 @@ class PromptTests(unittest.TestCase):
         cls.font, _ = decompress_lz77_stream(base, 0x37D9E0, 8192)
 
     def draw(self, compact, full, offset=0, pressure=False, *, call=CALL,
-             root=0x02003160, summary=None, live=(), pending=(), scroll=0, future=None):
+             root=0x02003160, summary=None, live=(), pending=(), scroll=0, future=None, visible_tiles=None):
         cpu = setup(self.image)
         cpu.mem_write(0x02003FF8, struct.pack('<I', root))
         profile = 0x02003160 + offset
@@ -61,6 +61,9 @@ class PromptTests(unittest.TestCase):
             if entries:
                 cpu.mem_write(end - 2 * len(entries),
                               struct.pack('<' + 'H' * len(entries), *(0xFC00 | t for t in entries)))
+        for t, data in (visible_tiles or {}).items():
+            self.assertIn(t, live)
+            cpu.mem_write(0x0600C000 + t * 32, data)
         protected = {t: cpu.mem_read(0x0600C000 + 32 * t, 32) for t in (*live, *pending)}
         for reg, value in ((arm.UC_ARM_REG_R0, 0x02010600),
                            (arm.UC_ARM_REG_R1, 0x08304DEC if call == CALL else argument),
@@ -83,7 +86,7 @@ class PromptTests(unittest.TestCase):
                 with self.subTest(call=hex(call), offset=offset):
                     cpu, tiles = self.draw(b'az', 'ａｚ'.encode('cp932'), offset, True, call=call)
                     for i, index in enumerate((81, 106)):
-                        self.assertIn(tiles[i], range(192, 240))
+                        self.assertIn(tiles[i], range(176, 192))
                         self.assertEqual(cpu.mem_read(0x0600C000 + tiles[i] * 32, 32),
                                          self.font[index * 32:(index + 1) * 32])
                     self.assertEqual(self.draw(b'a', b'\x95\x51', offset, call=call)[1][0], 81)
@@ -93,36 +96,34 @@ class PromptTests(unittest.TestCase):
 
     def test_live_and_pending_tiles_and_scroll_boundary(self):
         for site in (*DIRECT, CALL):
-            for busy in (0, 32, 42):
+            for busy in (0, 10, 11, 16, 48, 58):
                 with self.subTest(site=site, busy=busy):
                     cpu, tiles = self.draw(b'abcdef', 'ａｂｃｄｅｆ'.encode('cp932'),
                                            pressure='exhausted', call=site, scroll=8,
-                                           live=range(192, 192 + busy, 2),
-                                           pending=range(193, 192 + busy, 2))
-                    self.assertEqual(tiles[:6], list(range(192 + busy, 198 + busy)))
+                                           live=range(176, 176 + busy, 2),
+                                           pending=range(177, 176 + busy, 2))
+                    self.assertEqual(tiles[:6], list(range(176 + busy, 182 + busy)))
                     for index, tile in enumerate(tiles[:6], 81):
                         original = self.font[index * 32:(index + 1) * 32]
                         bg = 0xbb if site == CALL else 0
                         self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                          bytes(b | bg for b in original))
-            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(192, 240))):
+            for options in (dict(scroll=9), dict(pressure='exhausted', pending=range(176, 240))):
                 self.assertEqual(self.draw(b'a', b'\x82\x81', call=site, **options)[1][0], 81)
 
     def test_scan_skips_pinned_last_row_and_pending_last_cell(self):
-        for bank in (416, 192, 224):
-            pending = [bank + 1]
-            if bank == 224:
-                pending = list(range(192, 224)) + pending
+        for bank in (416, 176, 192, 224):
+            pending = ([] if bank == 416 else list(range(176, bank))) + [bank + 1]
             _, tiles = self.draw(b'az', 'ａｚ'.encode('cp932'), pressure=bank != 416,
                                  live=[bank], pending=pending, scroll=8)
             self.assertEqual(tiles[:2], [bank + 2, bank + 3])
 
     def test_save_preview_reserves_future_legacy_cells(self):
         # These codes in the other record may be rendered after our name.
-        future = (b'\x12\xb1\xd1', b'\x12\xb0\xb2\xd0')
-        for busy, expected in ((0, [195, 196]), (32, [226, 227])):
+        future = (b'\x12\xa1\xb1\xd1', b'\x12\xa0\xa2\xb0\xb2\xd0')
+        for busy, expected in ((0, [179, 180]), (16, [195, 196]), (48, [226, 227])):
             _, tiles = self.draw(b'az', 'ａｚ'.encode('cp932'), pressure='exhausted',
-                                 future=future, pending=range(192, 192 + busy))
+                                 future=future, pending=range(176, 176 + busy))
             self.assertEqual(tiles[:2], expected)
 
     def test_private_korean_and_literal_question_mark_under_pressure(self):
@@ -132,16 +133,83 @@ class PromptTests(unittest.TestCase):
             for order in (parts, parts[::-1]):
                 name, full = (b''.join(seq) for seq in zip(*order))
                 normal, expected = self.draw(name, full, call=call)
-                for busy in (0, 32):
+                for busy in (0, 16, 48):
                     cpu, actual = self.draw(name, full, call=call, pressure='exhausted',
-                                            pending=range(192, 192 + busy))
+                                            pending=range(176, 176 + busy))
                     for a, b in zip(actual[:5], expected[:5]):
                         if b == 47:
                             self.assertEqual(a, 47)
                         else:
-                            self.assertIn(a, range(192 + busy, 240))
+                            self.assertIn(a, range(176 + busy, 240))
                             self.assertEqual(cpu.mem_read(0x0600C000 + a * 32, 32),
                                              normal.mem_read(0x0600C000 + b * 32, 32))
+
+    def test_full_142_preserves_real_question_mark_and_mixed_order(self):
+        compact = bytes.fromhex("7f0d16") + b"a?bc" + bytes.fromhex("7f0503")
+        full = bytes.fromhex("9289") + "ａ？ｂｃ".encode("cp932") + bytes.fromhex("8c5e")
+        for site in (*DIRECT, CALL):
+            for offset in (0, 60):
+                with self.subTest(site=site, offset=offset):
+                    ref, normal = self.draw(compact, full, offset, call=site)
+                    cpu, pinned = self.draw(compact, full, offset, "exhausted", call=site,
+                                            pending=range(192, 240))
+                    self.assertEqual(pinned[2], 47)
+                    for i in (0, 1, 3, 4, 5):
+                        self.assertIn(pinned[i], range(176, 192))
+                        self.assertEqual(cpu.mem_read(0x0600C000 + pinned[i]*32, 32),
+                                         ref.mem_read(0x0600C000 + normal[i]*32, 32))
+
+    def test_repeat_with_previous_names_still_visible(self):
+        compact = b"ab" + bytes.fromhex("7f0d167f0503") + b"cd"
+        full = "ａｂ".encode("cp932") + bytes.fromhex("92898c5e") + "ｃｄ".encode("cp932")
+        for site in (*DIRECT, CALL):
+            ref, normal = self.draw(compact, full, call=site)
+            for first in (176, 192, 200, 208, 224):
+                # 94 stock + 48 reserve pins. Twelve additional cells are
+                # the two outgoing names. Four free cells alone cannot fit six.
+                live = range(first, first + 12)
+                pending = sorted(set(range(176, 240)) - set(range(first, first + 16)))
+                glyphs = [bytes(ref.mem_read(0x0600C000 + i * 32, 32)) for i in normal[:6]]
+                cpu, ids = self.draw(compact, full, pressure="exhausted", call=site,
+                                     live=live, pending=pending,
+                                     visible_tiles=dict(zip(live, glyphs)))
+                self.assertTrue(set(ids[:6]).intersection(live))
+                for i, data in enumerate(glyphs):
+                    self.assertEqual(cpu.mem_read(0x0600C000 + 32 * ids[i], 32), data)
+
+    def test_redraw_reuses_only_a_complete_match(self):
+        # Simulate a still-visible previous frame. Reject an almost identical
+        # tile at every possible word offset before accepting the next one.
+        from rc_names import MATCH
+        for end in (192, 208, 224, 240):
+            cpu = setup(self.image)
+            original = bytes(range(32))
+            cpu.mem_write(0x02010000, original)
+            for i in range(8):
+                wrong = bytearray(original)
+                wrong[i * 4] ^= 1
+                cpu.mem_write(0x0600C000 + (end - 2) * 32, original + bytes(wrong))
+                for reg, value in ((arm.UC_ARM_REG_R1, 0x0600C000),
+                                   (arm.UC_ARM_REG_R2, 240),
+                                   (arm.UC_ARM_REG_R4, 0x02010000),
+                                   (arm.UC_ARM_REG_LR, ROM + CALL + 1)):
+                    cpu.reg_write(reg, value)
+                cpu.emu_start((ROM + MATCH) | 1, ROM + CALL, count=5000)
+                self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_PC), ROM + CALL)
+                self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_R0), end - 2)
+                self.assertFalse(cpu.reg_read(arm.UC_ARM_REG_CPSR) & (1 << 30))
+
+    def test_six_triples_fit_without_modifying_profile_or_other_columns(self):
+        compact = bytes.fromhex("7f0d167f0503") * 3
+        full = bytes.fromhex("92898c5e") * 3
+        ref, normal = self.draw(compact, full, call=0xEDB6)
+        for pending in (range(192, 240), range(176, 224)):
+            cpu, ids = self.draw(compact, full, pressure="exhausted", pending=pending)
+            self.assertEqual(ids[6:], [16, 16])
+            for i in range(6):
+                expected = ref.mem_read(0x0600C000 + 32 * normal[i], 32)
+                self.assertEqual(cpu.mem_read(0x0600C000 + 32 * ids[i], 32),
+                                 bytes(b | 0xBB for b in expected))
 
     def test_summary_without_matching_active_profile_is_not_converted(self):
         for root in (0, 0x02003124, 0xFFFFFFFF):
@@ -162,7 +230,7 @@ class PromptTests(unittest.TestCase):
                             self.assertEqual(tile, index)
                             continue
                         if pressure:
-                            self.assertIn(tile, range(192, 240))
+                            self.assertIn(tile, range(176, 192))
                         raw = self.font[index * 32:(index + 1) * 32]
                         self.assertEqual(cpu.mem_read(0x0600C000 + tile * 32, 32),
                                          bytes(b | 0xBB for b in raw))

@@ -15,7 +15,9 @@ DIRECT = {0xEDB6: "name_menu_call", 0xF3CE: "name_status_call", 0x12C64: "name_s
 REPLACE = PROMPT + 42
 SCAN, RESERVE, ALLOC = 0x371558, 0x36B270, 0x34ECF0
 CHECK = SUMMARY + 44
-PRIVATE, COLOR, COMMIT = 0x34E620, SCAN + 84, TILE + 70
+PRIVATE, COLOR, COMMIT = 0x34E620, 0x36F810, TILE + 70
+MATCH, COPY = 0x36D57A, SCAN + 88
+STAGE, GATE, PACK = 0x35A734, 0x34EB10, 0x36FD88
 
 
 def menu_code():
@@ -105,6 +107,93 @@ def summary_code():
     return code
 
 
+def stage_code():
+    # Format into the same cells, deferring private glyphs to the single
+    # pinned allocation pass. The first two stack words hold the short copy.
+    code = assemble(f"""
+        push {{r0-r2,lr}}
+        movs r5,r0
+        movs r6,r1
+        bl {ROM + GATE}
+        cmp r0,#0
+        bne draw
+        mov r7,sp
+        movs r0,r4
+        bl {ROM + PACK}
+    draw:
+        movs r2,r7
+        movs r0,r5
+        movs r1,r6
+        bl {ROM + DRAW}
+        pop {{r0-r2,pc}}
+    """, STAGE)
+    validate_thumb(code, 0)
+    return code
+
+
+def gate_code():
+    code = assemble(f"""
+        push {{r4,lr}}
+        movs r7,r4
+        bl {ROM + CHECK}
+        cmp r0,#0
+        bne done
+        ldr r1,profile
+        ldr r1,[r1]
+        subs r0,r4,r1
+        beq matched
+        cmp r0,#60
+        bne done
+    matched:
+        ldr r0,scroll
+        ldrb r0,[r0]
+        cmp r0,#8
+        bhi done
+        ldr r0,palette
+        ldrb r0,[r0]
+        subs r0,#11
+    done:
+        pop {{r4,pc}}
+        .balign 4,0
+    profile: .word 0x02003ff8
+    scroll: .word 0x03003358
+    palette: .word 0x0300145a
+    """, GATE)
+    validate_thumb(code, 3)
+    return code
+
+
+def pack_code():
+    # One disposable cell per 7F triple. REPLACE reads the untouched
+    # profile to distinguish them from literal question marks.
+    code = assemble("""
+        movs r1,#0
+    loop:
+        ldrb r3,[r0]
+        cmp r3,#127
+        bne normal
+        adds r0,#2
+        movs r3,#63
+    normal:
+        strb r3,[r7,r1]
+        cmp r3,#0
+        beq done
+        subs r3,#32
+        cmp r3,#94
+        bhi raw
+        adds r0,#1
+        adds r1,#1
+        cmp r1,#6
+        bls loop
+    raw:
+        movs r7,r4
+    done:
+        bx lr
+    """, PACK)
+    validate_thumb(code, 0)
+    return code
+
+
 def prompt_code():
     # The original %l%s call receives either profile from 092CC. The Korean
     # keyboard reuses a-z as Hangul, but commits 95xx rather than 8281..829A.
@@ -112,7 +201,7 @@ def prompt_code():
     code = assemble(f"""
         push {{r3-r7,lr}}
         movs r4,r2
-        bl {ROM + DRAW}
+        bl {ROM + STAGE}
         ldr r0,profile
         ldr r0,[r0]
         cmp r4,r0
@@ -299,6 +388,7 @@ def color_code():
         bne row
         bl {ROM + COMMIT}
     """, COLOR)
+    validate_thumb(code, 0)
     return code
 
 
@@ -314,6 +404,7 @@ def scan_code():
         ldr r0,live
         movs r1,#84
         bl rows
+    complete:
         movs r0,r6
         pop {{r4-r7,pc}}
     rows:
@@ -342,6 +433,8 @@ def scan_code():
         adds r0,#2
         subs r4,#1
         bne cell
+        adds r2,r6,#1
+        beq complete
     next:
         subs r1,#1
         bne rows
@@ -351,15 +444,51 @@ def scan_code():
     live: .word 0x0600f800
     """, SCAN)
     validate_thumb(code, 2)
-    if SCAN + len(code) != COLOR:
+    if SCAN + len(code) != COPY:
         raise ValueError("Name scan extent changed")
-    return code + color_code()
+    # COPY returns directly through the saved ALLOC frame.
+    copy = assemble("""
+        ldmia r4!,{r2,r3,r5,r6}
+        stmia r1!,{r2,r3,r5,r6}
+        ldmia r4!,{r2,r3,r5,r6}
+        stmia r1!,{r2,r3,r5,r6}
+        pop {r4-r6,pc}
+    """, COPY)
+    validate_thumb(copy, 0)
+    return code + copy
+
+
+def match_code():
+    # After all reserves fill, a previous frame may already contain
+    # this glyph. Reuse only exact 32-byte matches. Z signals exhaustion.
+    code = assemble("""
+    tile:
+        subs r2,#1
+        lsls r0,r2,#5
+        adds r0,r0,r1
+        movs r3,#28
+    word:
+        ldr r6,[r4,r3]
+        ldr r5,[r0,r3]
+        cmp r6,r5
+        bne miss
+        subs r3,#4
+        bpl word
+        movs r0,r2
+        bx lr
+    miss:
+        cmp r2,#176
+        bne tile
+        bx lr
+    """, MATCH)
+    validate_thumb(code, 0)
+    return code
 
 
 def reserve_code():
     # Only after 416..447 are busy. Pin possible %h/0x12 references
     # in both records and previews, including names drawn later.
-    # 224..239 are usable in the second word. Never borrow 240..255.
+    # Only 176..239 are eligible. Mask both outer half-words.
     code = assemble(f"""
         push {{r4-r6,lr}}
         ldr r0,player
@@ -374,11 +503,17 @@ def reserve_code():
         adds r0,#41
         movs r4,#19
         bl pin
-        cmp r5,#224
-        bne marked
         movs r0,#0
         mvns r0,r0
+        cmp r5,#160
+        bne high
+        lsrs r0,r0,#16
+        b mask
+    high:
+        cmp r5,#224
+        bne marked
         lsls r0,r0,#16
+    mask:
         orrs r6,r0
     marked:
         movs r0,r6
@@ -409,7 +544,7 @@ def reserve_code():
 def alloc_code():
     # replace saves a bank and its bitmap in the first two stack words.
     # Two 16-byte saves and the 32-byte local tile put them at +64/+68.
-    # Only fall back to the per-glyph allocator after all three scans.
+    # Only fall back to the per-glyph allocator after all four scans.
     code = assemble(f"""
         push {{r4-r6,lr}}
         movs r4,r0
@@ -424,7 +559,6 @@ def alloc_code():
         movs r5,#208
         lsls r5,r5,#1
         bl {ROM + CHECK}
-        cmp r0,#0
         bne fail
         bl {ROM + SCAN}
     choose:
@@ -439,11 +573,17 @@ def alloc_code():
         cmp r5,#224
         blo extend
         bhi emergency
+        str r5,[sp,#64]
+        str r0,[sp,#68]
+        movs r2,#240
+        ldr r1,tiles
+        bl {ROM + MATCH}
+        bne done
         movs r0,r4
         bl 0x080c5ba8
         b done
     emergency:
-        movs r5,#160
+        movs r5,#128
     extend:
         adds r5,#32
         bl {ROM + RESERVE}
@@ -456,13 +596,7 @@ def alloc_code():
         lsls r1,r2,#5
         ldr r2,tiles
         adds r1,r1,r2
-        movs r2,#8
-    copy:
-        ldmia r4!,{{r3}}
-        stmia r1!,{{r3}}
-        subs r2,#1
-        bne copy
-        b done
+        bl {ROM + COPY}
     fail:
         movs r0,#47
     done:
@@ -476,6 +610,7 @@ def alloc_code():
 
 
 def check_code():
+    # ALLOC branches on the returned Z flag. Both exits set it from r0.
     code = assemble("""
         ldr r0,base
         ldrh r1,[r0,#8]
@@ -527,9 +662,27 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
     letters = masks(font)
     book = unpack_tree(base[0xBA26C:0xBC6CC])
     owners = {o["reclaim_start"]: o for o in manifest()["owners"]}
+    # Protect the existing compact setup, NPC helper, wrap and getter.
+    tails = {
+        MATCH: (0x36D538, "6d8706ff86841baa264eb1326c1a2289965ed26abf32df90ac4a1b14e362fd55",
+                "d18395bb328961520a2a0fd914a27f2bdcea543d98418138ce8c2ecd762b4a4d"),
+        COLOR: (0x36F7C4, "0963c638cb778a54c8bea9977c2063092c3876b99b7dcbd75639695897fee753",
+                "5faab82975f97dcb640a4f9e072fa8290383e387aaca930993849855c2c907c5"),
+        PRIVATE: (0x34E5F8, "d8372357172de5abb746ecc09a097c5a3b7f810e4379f4725b862c331a56046c",
+                  "7fda2d76afd2b9909ea24fd7e321f354734526c108b5c60d3c5a23e3463bb2da"),
+        STAGE: (0x35A6D8, "faf00a8ce495d466e88896bdfe0afab29392d831ed7896da6ee4b1b6f81ab5d4",
+                "3650350692e53dfe28595f4368b2547030658ca66bd2126d7ab699a34ab5bbf1"),
+        GATE: (0x34EAC0, "16edd37c4c240b12240b53f67b17e814d0ffa739ab2b6aa6a5fd848a1d3a1c86",
+               "3314a1d8bd965ae2e0ce1d3d2f8d088416ff3603bf1892c603fac3751011e928"),
+        PACK: (0x36FD24, "96b3a8696f13d06e4782274e6f9e29f8ccc2f58ea6ff570f995424bc42fbf0a5",
+               "1951db8e0acc555739fd9fb3dc15b9e46bdbb70bf4221789348f98994a04fa59"),
+    }
     image, records = bytearray(base), []
     for name, at, data in (
         ("name_prompt", PROMPT, prompt_code()),
+        ("name_stage", STAGE, stage_code()),
+        ("name_gate", GATE, gate_code()),
+        ("name_pack", PACK, pack_code()),
         ("name_tile", TILE, tile_code()),
         ("name_a_m", FIRST, letters[:104]),
         ("name_n_z", SECOND, letters[104:]),
@@ -537,6 +690,8 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
         ("name_summary", SUMMARY, summary_code() + check_code()),
         ("name_alloc", ALLOC, alloc_code()),
         ("name_scan", SCAN, scan_code()),
+        ("name_color", COLOR, color_code()),
+        ("name_match", MATCH, match_code()),
         ("name_private", PRIVATE, private_code()),
         ("name_reserve", RESERVE, reserve_code()),
         *((owner, site, assemble(f"bl {ROM + MENU}", site)) for site, owner in DIRECT.items()),
@@ -547,15 +702,16 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
             if base[at:end] != assemble(f"bl {ROM + DRAW}", at):
                 raise ValueError("Unexpected direct formatter")
         elif at != CALL:
-            boundary = 0x34E5F8 if at == PRIVATE else at
+            boundary = tails[at][0] if at in tails else at
             owner = owners[boundary]
-            if at == PRIVATE:
-                # The prior compact setup returns at 34E61C. Preserve its entire extent.
-                if sha(base[boundary:at]) != (
-                        "d8372357172de5abb746ecc09a097c5a3b7f810e4379f4725b862c331a56046c"):
-                    raise ValueError("Unexpected compact setup or spare bytes")
-                owner = dict(owner, suffix_before_sha256=
-                             "7fda2d76afd2b9909ea24fd7e321f354734526c108b5c60d3c5a23e3463bb2da")
+            if at in tails:
+                _, prior, free = tails[at]
+                if sha(base[boundary:at]) != prior:
+                    raise ValueError("Unexpected preceding helper for " + name)
+                owner = dict(owner, suffix_before_sha256=free)
+            if at == PACK:
+                owner = dict(owner, prefix_sha256=
+                             "ea2ca7330e3319eec24e6d47fbd220029d8644de475e927759e13aea576ca94b")
             if at == ALLOC:
                 # D07385 grew by one byte before v1.1g. Its EOS now ends
                 # exactly at the original aligned suffix boundary.
