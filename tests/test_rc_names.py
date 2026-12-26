@@ -7,7 +7,7 @@ import unittest
 from test_issue32_shop import arm, setup
 from build_issue24_25 import integrate
 from find_gba_lz77_asset import decompress_lz77_stream
-from rc_names import CALL, DIRECT, ROM, masks, overlay
+from rc_names import CALL, DIRECT, EVENT, REFRESH, ROM, SPEAKERS, masks, overlay
 
 
 class NameOverlayTests(unittest.TestCase):
@@ -44,16 +44,20 @@ class PromptTests(unittest.TestCase):
         if future:
             cpu.mem_write(0x02003160 + 60, future[0])
             cpu.mem_write(0x02003124 + 19, future[1])
-        x, y = (1, 13) if call == CALL else (9, 5)
+        speaker = call in (CALL, EVENT) or call in SPEAKERS
+        x, y = (1, 13) if speaker else (9, 5)
         argument = profile
         if call == 0x12C64:
             x, y = 4, 2 + 2 * (offset // 60)
             argument = 0x02003124 + (offset // 60) * 19
             cpu.mem_write(argument, (summary or compact).ljust(19, b'\0'))
-        cpu.mem_write(0x0300145A, bytes([11 if call == CALL else 0]))
+        cpu.mem_write(0x0300145A, bytes([11 if speaker else 0]))
         cpu.mem_write(0x03000018, b'\x0c\x1f')
         cpu.mem_write(0x03003358, bytes([scroll]))
         cpu.mem_write(0x02010600, bytes([x, y, x + 8, y + 1, x, y, 2, 13]))
+        if call == REFRESH:
+            argument = 0x082C38B8  # %l%s resets the cursor before printing r2.
+            cpu.mem_write(0x02010600, bytes([x, y - 1, x + 6, y + 1, x + 6, y, 1, 13]))
         shadow = 0x03000058 + 64 * y + 2 * x
         cpu.mem_write(shadow, b'\x10\xd0' * 8)
         if pressure:
@@ -69,7 +73,7 @@ class PromptTests(unittest.TestCase):
             cpu.mem_write(0x0600C000 + t * 32, data)
         protected = {t: cpu.mem_read(0x0600C000 + 32 * t, 32) for t in (*live, *pending)}
         for reg, value in ((arm.UC_ARM_REG_R0, 0x02010600),
-                           (arm.UC_ARM_REG_R1, 0x08304DEC if call == CALL else argument),
+                           (arm.UC_ARM_REG_R1, 0x08304DEC if speaker else argument),
                            (arm.UC_ARM_REG_R2, profile),
                            (arm.UC_ARM_REG_SP, 0x03007E00)):
             cpu.reg_write(reg, value)
@@ -77,8 +81,16 @@ class PromptTests(unittest.TestCase):
             from unicorn import UC_HOOK_CODE
             cpu.hook_add(UC_HOOK_CODE, lambda c, pc, size, user: stock_calls.append(pc),
                          begin=0x080C5BA8, end=0x080C5BA8)
-        cpu.emu_start((ROM + call) | 1, ROM + call + 4, count=500_000)
-        self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_PC), ROM + call + 4)
+        stop = ROM + call + 4
+        if call == EVENT:
+            cpu.mem_write(0x02010608, bytes([58 + offset // 60]))
+            cpu.reg_write(arm.UC_ARM_REG_R4, 0x02010600 - 20)
+            cpu.reg_write(arm.UC_ARM_REG_R5, 0x02010600)
+            stop = ROM + 0x98940
+        saved = [cpu.reg_read(arm.UC_ARM_REG_R4 + i) for i in range(8)]
+        cpu.emu_start((ROM + call) | 1, stop, count=500_000)
+        self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_PC), stop)
+        self.assertEqual([cpu.reg_read(arm.UC_ARM_REG_R4 + i) for i in range(8)], saved)
         self.assertEqual(cpu.reg_read(arm.UC_ARM_REG_SP), 0x03007E00)
         self.assertEqual(cpu.mem_read(profile, 32), record)
         for t, original in protected.items():
@@ -86,6 +98,28 @@ class PromptTests(unittest.TestCase):
         words = struct.unpack('<8H', cpu.mem_read(shadow, 16))
         self.assertTrue(all(w & 0xFC00 == 0xD000 for w in words), words)
         return cpu, [w & 1023 for w in words]
+
+    def test_party_refresh_and_skill_header(self):
+        for call in (REFRESH, 0x13B46):
+            for offset in (0, 60):
+                for pressure in (False, 'exhausted'):
+                    with self.subTest(call=hex(call), offset=offset, pressure=pressure):
+                        for name, full in ((b'Jack', 'Ｊａｃｋ'.encode('cp932')),
+                                           (b'Kyari', 'Ｋｙａｒｉ'.encode('cp932')),
+                                           (b'a', b'\x95\x51')):
+                            def pixels(site):
+                                cpu, tiles = self.draw(name, full, offset, pressure, call=site)
+                                return [cpu.mem_read(0x0600C000 + 32 * t, 32) for t in tiles[:len(name)]]
+                            self.assertEqual(pixels(call), pixels(0xEDB6))
+
+    def test_speaker_calls_preserve_both_alphabets(self):
+        self.assertEqual(len(set(SPEAKERS)), 30)
+        for call in (*SPEAKERS, EVENT):
+            with self.subTest(call=hex(call)):
+                cpu, tiles = self.draw(b'a', b'\x82\x81', 60, call=call)
+                self.assertEqual(cpu.mem_read(0x0600C000 + 32 * tiles[0], 32),
+                                 bytes(b | 0xbb for b in self.font[81 * 32:82 * 32]))
+                self.assertEqual(self.draw(b'a', b'\x95\x51', call=call)[1][0], 81)
 
     def test_menu_status_and_summary_preserve_palette_and_available_tiles(self):
         for call in DIRECT:
@@ -102,7 +136,7 @@ class PromptTests(unittest.TestCase):
                                      self.font[81 * 32:82 * 32])
 
     def test_live_and_pending_tiles_and_scroll_boundary(self):
-        for site in (*DIRECT, CALL):
+        for site in (*DIRECT, REFRESH, CALL):
             for busy in (0, 10, 11, 16, 26, 27, 32, 48, 58, 64, 74):
                 with self.subTest(site=site, busy=busy):
                     cpu, tiles = self.draw(b'abcdef', 'ａｂｃｄｅｆ'.encode('cp932'),
@@ -137,7 +171,7 @@ class PromptTests(unittest.TestCase):
     def test_private_korean_and_literal_question_mark_under_pressure(self):
         parts = [(b'\x7f\x0d\x16', b'\x92\x89'), (b'?', b'\x81\x48'),
                  (b'az', b'\x82\x81\x82\x9a'), (b'\x7f\x05\x03', b'\x8c\x5e')]
-        for call in (*DIRECT, CALL):
+        for call in (*DIRECT, REFRESH, CALL):
             for order in (parts, parts[::-1]):
                 name, full = (b''.join(seq) for seq in zip(*order))
                 normal, expected = self.draw(name, full, call=call)
@@ -155,7 +189,7 @@ class PromptTests(unittest.TestCase):
     def test_full_142_preserves_real_question_mark_and_mixed_order(self):
         compact = bytes.fromhex("7f0d16") + b"a?bc" + bytes.fromhex("7f0503")
         full = bytes.fromhex("9289") + "ａ？ｂｃ".encode("cp932") + bytes.fromhex("8c5e")
-        for site in (*DIRECT, CALL):
+        for site in (*DIRECT, REFRESH, CALL):
             for offset in (0, 60):
                 with self.subTest(site=site, offset=offset):
                     ref, normal = self.draw(compact, full, offset, call=site)
@@ -209,7 +243,7 @@ class PromptTests(unittest.TestCase):
     def test_every_rc7_overflow_count_and_live_previous_pair(self):
         # 94 stock tiles, up to 96 RC7 reserves, then the previous 12 cells.
         # Render both names and keep the first one visible to the second.
-        for site in (*DIRECT, CALL):
+        for site in (*DIRECT, REFRESH, CALL):
             for occupied in (*range(179, 191), 202):
                 pending = list(range(144, 240))[:occupied-94]
                 live = list(range(120, 120 + max(0, occupied - 190)))
@@ -273,7 +307,7 @@ class PromptTests(unittest.TestCase):
     def test_repeat_with_previous_names_still_visible(self):
         compact = b"ab" + bytes.fromhex("7f0d167f0503") + b"cd"
         full = "ａｂ".encode("cp932") + bytes.fromhex("92898c5e") + "ｃｄ".encode("cp932")
-        for site in (*DIRECT, CALL):
+        for site in (*DIRECT, REFRESH, CALL):
             ref, normal = self.draw(compact, full, call=site)
             for first in (120, 128, 144, 160, 168, 176, 192, 200, 208, 224):
                 # 94 stock + 104 reserve pins. Twelve additional cells are

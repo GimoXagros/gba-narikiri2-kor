@@ -8,11 +8,21 @@ from strict_packed_tree import unpack_tree
 from strict_unit_codec import decode_parts
 
 CALL = 0x8021A
+# Fixed (1,13) speaker box. These callers pass %s or %l%s and a name in r2.
+SPEAKERS = (
+    0xB786, 0xBB1E, 0x82120, 0x82146, 0x8222A, 0x886A2, 0x886CE, 0x8878E,
+    0x887BA, 0x88820, 0x8884E, 0x8B43C, 0x9D74A, 0x9E68A, 0x9F5D8, 0x9FB84,
+    0x9FE40, 0x9FEE4, 0x9FF00, 0x9FF1A, 0x9FF3A, 0x9FF54, 0x9FF6E, 0x9FF8E,
+    0x9FFB8, 0x9FFEA, 0xA016E, 0xA041A, 0xA1B6C, 0xA3CF4,
+)
+EVENT, SPEAKER = 0x98930, 0x9A42C
 PROMPT, TILE = 0x34E974, 0x370640
 FIRST, SECOND = 0x353DDC, 0x36FC40
 DIRECT_STAGE = 0x34D9C0
 MENU, SUMMARY = 0x36ED24, 0x351578
-DIRECT = {0xEDB6: "name_menu_call", 0xF3CE: "name_status_call", 0x12C64: "name_save_call"}
+DIRECT = {0xEDB6: "name_menu_call", 0xF3CE: "name_status_call",
+          0x12C64: "name_save_call", 0x13B46: "name_skill_call"}
+REFRESH, REDRAW = 0xF060, MENU + 88
 REPLACE = PROMPT + 42
 SCAN, RESERVE, ALLOC = 0x371558, 0x36B270, 0x34ECF0
 CHECK = SUMMARY + 44
@@ -22,7 +32,7 @@ STAGE, GATE, PACK = 0x35A734, 0x34EB10, 0x36FD88
 
 
 def menu_code():
-    # These three direct calls pass the name in r1. Capture the starting
+    # Direct calls pass the name in r1. Capture the starting
     # cursor before drawing because the formatter advances the descriptor.
     code = assemble(f"""
         push {{r3-r7,lr}}
@@ -30,6 +40,7 @@ def menu_code():
         movs r4,r1
         ldrb r5,[r0,#4]
         ldrb r6,[r0,#5]
+    validate:
         ldrb r1,[r0,#7]
         cmp r1,#13
         bne done
@@ -46,12 +57,10 @@ def menu_code():
         ldr r1,active
         cmp r0,r1
         bne done
-        cmp r4,r0
+        subs r1,r4,r0
         beq ready
-        adds r0,#60
-        cmp r4,r0
+        cmp r1,#60
         beq ready
-        subs r0,#60
         bl {ROM + SUMMARY}
         cmp r0,#0
         beq done
@@ -68,29 +77,39 @@ def menu_code():
     profile: .word 0x02003ff8
     palette: .word 0x0300145a
     active: .word 0x02003160
+    redraw:
+        push {{r3-r7,lr}}
+        push {{r0-r3}}
+        movs r4,r2
+        ldrb r5,[r0]
+        ldrb r6,[r0,#1]
+        adds r6,#1
+        b validate
     """, MENU)
-    validate_thumb(code, 3)
+    # %l%s takes r2 and resets the cursor to the next row of the box.
+    split = REDRAW - MENU
+    if len(code) != split + 14:
+        raise ValueError("Party refresh entry moved")
+    validate_thumb(code[:split], 3)
+    validate_thumb(code[split:], 0)
     return code
 
 
 def direct_stage_code():
     # Avoid two allocation passes for private glyphs under pressure.
-    # Keep the original formatter for light loads and non-name formats.
+    # The outer entry saves r4-r7, leaving three words here for scratch.
+    # CHECK returns r0=0/Z on success. Only REFRESH has a ROM format in r1.
     code = assemble(f"""
-        push {{r3,lr}}
-        sub sp,#8
-        push {{r0-r3}}
+        push {{r0-r6,lr}}
         bl {ROM + CHECK}
-        cmp r0,#0
         bne raw
-        ldr r0,scroll
-        ldrb r0,[r0]
-        cmp r0,#8
+        ldr r1,scroll
+        ldrb r1,[r1]
+        cmp r1,#8
         bhi raw
         movs r7,r5
         movs r5,#208
         lsls r5,r5,#1
-        movs r0,#0
         bl {ROM + SCAN}
         movs r5,r7
         movs r1,#16
@@ -133,11 +152,16 @@ def direct_stage_code():
         b loop
     finish:
         strb r2,[r7,r1]
+        ldr r0,[sp,#4]
+        lsrs r0,#26
+        beq direct
+        str r7,[sp,#8]
+        b raw
+    direct:
         str r7,[sp,#4]
     raw:
         pop {{r0-r3}}
         bl {ROM + DRAW}
-        add sp,#8
         lsls r6,r6,#5
         adds r6,r6,r5
         lsls r6,r6,#1
@@ -146,7 +170,7 @@ def direct_stage_code():
         movs r5,r4
         adds r5,#19
         bl {ROM + REPLACE}
-        pop {{r3,pc}}
+        pop {{r1-r3,pc}}
         .balign 4,0
     scroll: .word 0x03003358
     shadow: .word 0x03000058
@@ -274,6 +298,29 @@ def pack_code():
     """, PACK)
     validate_thumb(code, 0)
     return code
+
+
+def speaker_code():
+    # Both ID paths use the game's signed ID lookup at 092CC. Pass the
+    # resolved name as data so a literal percent cannot become a format.
+    event = assemble("""
+        movs r0,#28
+        ldrsb r1,[r4,r0]
+        movs r0,r5
+        bl 0x0809a41c
+        b 0x08098940
+    """, EVENT)
+    speaker = assemble(f"""
+        movs r2,r0
+        movs r0,r5
+        adr r1,fmt
+        bl {ROM + PROMPT}
+        pop {{r4,r5,pc}}
+    fmt: .word 0x7325
+    """, SPEAKER)
+    validate_thumb(event, 0)
+    validate_thumb(speaker, 1)
+    return event, speaker
 
 
 def prompt_code():
@@ -747,6 +794,9 @@ def masks(font):
 def overlay(base: bytes) -> tuple[bytes, list[dict]]:
     if len(base) != 0x800000 or sha(base) != V11G:
         raise ValueError("Expected released v1.1g")
+    if (base[0xF0C8:0xF0CC] != (0x082C38B8).to_bytes(4, 'little')
+            or base[0x2C38B8:0x2C38BD] != b'%l%s\0'):
+        raise ValueError("Party refresh format changed")
     if base[CALL:CALL+4] != assemble(f"bl {ROM + DRAW}", CALL):
         raise ValueError("Unexpected battle prompt formatter")
     font, used = decompress_lz77_stream(base, 0x37D9E0, 8192)
@@ -778,6 +828,9 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
         PACK: (0x36FD24, "96b3a8696f13d06e4782274e6f9e29f8ccc2f58ea6ff570f995424bc42fbf0a5",
                "1951db8e0acc555739fd9fb3dc15b9e46bdbb70bf4221789348f98994a04fa59"),
     }
+    event, speaker = speaker_code()
+    expected = {EVENT: bytes.fromhex('1c20205670f7cafc011c281c'),
+                SPEAKER: bytes.fromhex('011c281c67f7d4fc30bc01bc00470000')}
     image, records = bytearray(base), []
     for name, at, data in (
         ("name_prompt", PROMPT, prompt_code()),
@@ -797,10 +850,17 @@ def overlay(base: bytes) -> tuple[bytes, list[dict]]:
         ("name_private", PRIVATE, private_code()),
         ("name_reserve", RESERVE, reserve_code()),
         *((owner, site, assemble(f"bl {ROM + MENU}", site)) for site, owner in DIRECT.items()),
+        ("name_item_refresh", REFRESH, assemble(f"bl {ROM + REDRAW}", REFRESH)),
         ("name_call", CALL, assemble(f"bl {ROM + PROMPT}", CALL)),
+        *((f"name_speaker_{at:05x}", at, assemble(f"bl {ROM + PROMPT}", at)) for at in SPEAKERS),
+        ("name_event_id", EVENT, event),
+        ("name_speaker_id", SPEAKER, speaker),
     ):
         end = at + len(data)
-        if at in DIRECT:
+        if at in expected:
+            if base[at:end] != expected[at]:
+                raise ValueError("Unexpected speaker lookup or epilogue")
+        elif at in DIRECT or at == REFRESH or at in SPEAKERS:
             if base[at:end] != assemble(f"bl {ROM + DRAW}", at):
                 raise ValueError("Unexpected direct formatter")
         elif at != CALL:
