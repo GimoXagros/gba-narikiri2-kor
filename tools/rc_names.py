@@ -477,7 +477,7 @@ def match_code():
         movs r0,r2
         bx lr
     miss:
-        cmp r2,#176
+        cmp r2,#160
         bne tile
         bx lr
     """, MATCH)
@@ -488,7 +488,8 @@ def match_code():
 def reserve_code():
     # Only after 416..447 are busy. Pin possible %h/0x12 references
     # in both records and previews, including names drawn later.
-    # Only 176..239 are eligible. Mask both outer half-words.
+    # The unshifted D0..DF path also uses 160..175. Pin both
+    # interpretations, even for the next name. Never touch icons 240..255.
     code = assemble(f"""
         push {{r4-r6,lr}}
         ldr r0,player
@@ -505,15 +506,9 @@ def reserve_code():
         bl pin
         movs r0,#0
         mvns r0,r0
-        cmp r5,#160
-        bne high
-        lsrs r0,r0,#16
-        b mask
-    high:
         cmp r5,#224
         bne marked
         lsls r0,r0,#16
-    mask:
         orrs r6,r0
     marked:
         movs r0,r6
@@ -524,7 +519,13 @@ def reserve_code():
         adds r2,#16
         subs r2,r2,r5
         cmp r2,#32
+        blo mark
+        cmp r5,#160
+        bne skip
+        subs r2,#64
+        cmp r2,#16
         bhs skip
+    mark:
         movs r3,#1
         lsls r3,r2
         orrs r6,r3
