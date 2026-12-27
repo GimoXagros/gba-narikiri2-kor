@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def validate_thumb(code,data_words):
     from capstone import Cs,CS_ARCH_ARM,CS_MODE_THUMB
-    prefix=code[:-4*data_words]
+    prefix=code[:-4*data_words] if data_words else code
     insns=list(Cs(CS_ARCH_ARM,CS_MODE_THUMB).disasm(prefix,0))
     if sum(i.size for i in insns)!=len(prefix) or any(i.size!=2 and i.mnemonic!='bl' for i in insns):
         raise ValueError('Unsupported Thumb instruction')
