@@ -6,6 +6,8 @@
 
 v1.1a~v1.1g의 변경 사항을 포함합니다. 의상을 바꾸면 TP가 지나치게 늘어나는 오류와 기존 저장의 영문 이름 표시 문제를 고치고, 의상실의 목록 표시를 최적화했습니다. 일본어 원본 AN9J에 한 번만 적용하세요. RC10과 결과가 동일하며 ROM 크기 8MiB, 원본 텍스트 포인터와 문자열 위치를 유지했습니다.
 
+[v1.2 개발 기록 (한국어)](https://gimoxagros.tistory.com/94?lang=ko) · [v1.2 Development Notes (English)](https://gimoxagros.tistory.com/93)
+
 [테스트 범위와 알려진 한계](docs/STABLE_PREFLIGHT.md) · [장시간·실기 검증 기록](https://github.com/GimoXagros/gba-narikiri2-kor/issues/4)
 
 ## 이전 v1.1g 기록
