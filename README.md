@@ -38,7 +38,7 @@ v1.1a~v1.1g의 변경 사항을 포함합니다. 의상을 바꾸면 TP가 지�
 
 2026-11-28에 공개한 v1.1d 파일을 레벨 상승 표시 복원본으로 교체했습니다. 이전 v1.1d의 결과 해시가 `705d92a1…`이면 새 패키지를 받아 일본어 원본에 다시 적용하세요.
 
-[v1.1d 교체본 적용과 개발 기록 (한국어)](https://gimoxagros.tistory.com/55)
+[v1.1d 교체본 적용과 개발 기록 (한국어)](https://gimoxagros.tistory.com/55?lang=ko) · [Identifying the v1.1d replacement (English)](https://gimoxagros.tistory.com/91#nd2-v11d)
 
 [플레이 촬영 기록 (한국어)](https://gimoxagros.tistory.com/58?lang=ko) · [Gameplay Capture Notes (English)](https://gimoxagros.tistory.com/59)
 
@@ -66,7 +66,9 @@ python apply_japanese_patch.py Japanese.gba --output Xagros_Narikiri2_KOR_v1.1d.
 
 597개 검토 바인딩 가운데 552개를 교정하고 45개는 유지했습니다. 교정은 원래 문자열 시작 544곳에 반영했고 공백 578개와 화면 지우기 제어 1개를 조정했습니다. 10,371개 바인딩의 포인터·문자열 시작 위치, 8MiB 크기와 보호 구간 52곳은 유지합니다.
 
-[v1.1a 개발 기록 (한국어)](https://gimoxagros.tistory.com/41) · [웹 패처로 저장한 파일 검증 (한국어)](https://gimoxagros.tistory.com/46)
+[v1.1a 개발 기록 (한국어)](https://gimoxagros.tistory.com/41?lang=ko) · [v1.1a dialogue fixes (English)](https://gimoxagros.tistory.com/91#nd2-dialogue)
+
+[웹 패처로 저장한 파일 검증 (한국어)](https://gimoxagros.tistory.com/46?lang=ko) · [Verifying the downloaded file (English)](https://gimoxagros.tistory.com/91#nd2-download)
 
 2026-10-19 사용자는 수정 사항을 확인하고 v1.1a 업데이트·배포를 요청했습니다. 이를 전달한 최종 교정본에 연결한 `USER_ATTESTED` 수정 수락으로 기록합니다. 사용자가 직접 해시를 대조했다고 추정하지 않으며 기기·에뮬레이터·항목별 검사 내역은 `NOT_REPORTED`입니다.
 
@@ -80,7 +82,11 @@ python apply_japanese_patch.py Japanese.gba --output Xagros_Narikiri2_KOR_v1.1d.
 
 [v1.1 개발 기록 (한국어)](https://gimoxagros.tistory.com/31?lang=ko) · [v1.1 Development Notes (English)](https://gimoxagros.tistory.com/91)
 
-[저장 검증과 메뉴 지연](https://gimoxagros.tistory.com/33) · [최적화를 되돌린 이유](https://gimoxagros.tistory.com/38) · [10월 11일 프로젝트 점검](https://gimoxagros.tistory.com/32)
+[저장 검증과 메뉴 지연 (한국어)](https://gimoxagros.tistory.com/33?lang=ko) · [Save tests and menu timing (English)](https://gimoxagros.tistory.com/91#nd2-saves)
+
+[최적화를 되돌린 이유 (한국어)](https://gimoxagros.tistory.com/38?lang=ko) · [Why an optimization was reverted (English)](https://gimoxagros.tistory.com/91#nd2-input)
+
+[10월 11일 프로젝트 점검 (한국어)](https://gimoxagros.tistory.com/32?lang=ko) · [October 11 roundup (English)](https://gimoxagros.tistory.com/91#nd2-october)
 
 ## 이전 v1.0 기록
 
