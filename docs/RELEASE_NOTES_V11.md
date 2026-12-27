@@ -9,6 +9,10 @@
 코드 공간·스택 안에서 개선했습니다. 새 RAM·저장 필드는 추가하지 않았습니다.
 최적화 도중 발생했던 연속 선택/저장 상태 복귀 차이는 최종 후보로 재검사했습니다.
 
+[v1.1 개발 기록 (한국어)](https://gimoxagros.tistory.com/31?lang=ko) · [v1.1 Development Notes (English)](https://gimoxagros.tistory.com/91)
+
+[저장 검증과 메뉴 지연](https://gimoxagros.tistory.com/33) · [최적화를 되돌린 이유](https://gimoxagros.tistory.com/38) · [10월 11일 프로젝트 점검](https://gimoxagros.tistory.com/32)
+
 동일 입력 5회씩의 목록 P99는 아이템 8·도감 8·구매 7·판매 7·의상 7·캐릭터 17프레임입니다.
 ROM SHA-256은 `9fd341b827a8ba282781d7f8f214f2ba8641365b541564d53e9ef5267511889b`입니다.
 새/기존 일반 저장·중단 저장·콜드 로드·같은 ROM의 SGM은 가상 코어에서 확인했습니다.

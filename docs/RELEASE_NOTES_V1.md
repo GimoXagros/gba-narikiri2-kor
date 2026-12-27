@@ -6,6 +6,8 @@ v1.0 결과 ROM은 직전 최종 검증 후보와 바이트가 같습니다. 공
 
 대사 원문 대조: 본문 8,037개 고유 ID / 8,945개 바인딩, 이름/UI 1,227개. 본문 60개 ID의 98개 바인딩을 교정했습니다. 변경 상세는 검증 문서를 참조하십시오.
 
+[v1.0 개발 기록 (한국어)](https://gimoxagros.tistory.com/7?lang=ko) · [v1.0 Development Notes (English)](https://gimoxagros.tistory.com/71)
+
 ## 적용 대상
 
 - 게임 코드: AN9J
