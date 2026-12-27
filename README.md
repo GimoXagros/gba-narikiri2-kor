@@ -2,6 +2,14 @@
 
 ![테일즈 오브 더 월드 나리키리 던전 2](logo.png)
 
+**[v1.2 정식판 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2)** · [패치 적용 방법](docs/V12_PACKAGE.md) · [검증 결과](verification/v1.2.json)
+
+v1.1a~v1.1g의 변경 사항을 포함합니다. 의상을 바꾸면 TP가 지나치게 늘어나는 오류와 기존 저장의 영문 이름 표시 문제를 고치고, 의상실의 목록 표시를 최적화했습니다. 일본어 원본 AN9J에 한 번만 적용하세요. RC10과 결과가 동일하며 ROM 크기 8MiB, 원본 텍스트 포인터와 문자열 위치를 유지했습니다.
+
+[테스트 범위와 알려진 한계](docs/STABLE_PREFLIGHT.md) · [장시간·실기 검증 기록](https://github.com/GimoXagros/gba-narikiri2-kor/issues/4)
+
+## 이전 v1.1g 기록
+
 **[v1.1g 프리릴리즈 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g)**
 
 스테비아 의상실에서 옷 변화 재료를 한 페이지씩 넘길 때 멈추는 문제와 일반 아이템 목록에서 긴 이름이 잘리는 문제를 고쳤습니다. 일본어 원본 AN9J에 적용하는 8MiB 누적 패치입니다. [적용 방법과 검증 범위](docs/V11G_PACKAGE.md) · [검증 결과](verification/v1.1g.json)
