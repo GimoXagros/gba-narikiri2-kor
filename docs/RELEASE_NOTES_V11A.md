@@ -10,7 +10,9 @@
 | v1.1a 결과 ROM | 8,388,608 | `8823db1cb72f1328136ccfd8fff1fbdca0c8489cbc7ccf90f7e4ecdbb1c37776` |
 | 일본어 원본용 BPS | 378,236 | `75a16466feaae9612c6827d8fac5faf5b9a40eb968a740d9954aae10be5eadce` |
 
-[v1.1a 개발 기록 (한국어)](https://gimoxagros.tistory.com/41) · [웹 패처로 저장한 파일 검증 (한국어)](https://gimoxagros.tistory.com/46)
+[v1.1a 개발 기록 (한국어)](https://gimoxagros.tistory.com/41?lang=ko) · [v1.1a dialogue fixes (English)](https://gimoxagros.tistory.com/91#nd2-dialogue)
+
+[웹 패처로 저장한 파일 검증 (한국어)](https://gimoxagros.tistory.com/46?lang=ko) · [Verifying the downloaded file (English)](https://gimoxagros.tistory.com/91#nd2-download)
 
 ## 적용
 

@@ -11,7 +11,11 @@
 
 [v1.1 개발 기록 (한국어)](https://gimoxagros.tistory.com/31?lang=ko) · [v1.1 Development Notes (English)](https://gimoxagros.tistory.com/91)
 
-[저장 검증과 메뉴 지연](https://gimoxagros.tistory.com/33) · [최적화를 되돌린 이유](https://gimoxagros.tistory.com/38) · [10월 11일 프로젝트 점검](https://gimoxagros.tistory.com/32)
+[저장 검증과 메뉴 지연 (한국어)](https://gimoxagros.tistory.com/33?lang=ko) · [Save tests and menu timing (English)](https://gimoxagros.tistory.com/91#nd2-saves)
+
+[최적화를 되돌린 이유 (한국어)](https://gimoxagros.tistory.com/38?lang=ko) · [Why an optimization was reverted (English)](https://gimoxagros.tistory.com/91#nd2-input)
+
+[10월 11일 프로젝트 점검 (한국어)](https://gimoxagros.tistory.com/32?lang=ko) · [October 11 roundup (English)](https://gimoxagros.tistory.com/91#nd2-october)
 
 동일 입력 5회씩의 목록 P99는 아이템 8·도감 8·구매 7·판매 7·의상 7·캐릭터 17프레임입니다.
 ROM SHA-256은 `9fd341b827a8ba282781d7f8f214f2ba8641365b541564d53e9ef5267511889b`입니다.
