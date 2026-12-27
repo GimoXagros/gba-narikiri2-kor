@@ -10,6 +10,8 @@
 | v1.1a 결과 ROM | 8,388,608 | `8823db1cb72f1328136ccfd8fff1fbdca0c8489cbc7ccf90f7e4ecdbb1c37776` |
 | 일본어 원본용 BPS | 378,236 | `75a16466feaae9612c6827d8fac5faf5b9a40eb968a740d9954aae10be5eadce` |
 
+[v1.1a 개발 기록 (한국어)](https://gimoxagros.tistory.com/41) · [웹 패처로 저장한 파일 검증 (한국어)](https://gimoxagros.tistory.com/46)
+
 ## 적용
 
 `Xagros_Narikiri2_KOR_v1.1a_JP_PACKAGE.zip`을 새 폴더에 모두 풀고 Python 3.10 이상에서 실행합니다. 추가 패키지는 필요하지 않습니다.
