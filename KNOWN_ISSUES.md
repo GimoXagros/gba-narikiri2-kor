@@ -1,7 +1,8 @@
-# v0.9c PC candidate limitations
+# v1.2에서 확인할 사항
 
-Three known host tooling/documentation bugs are fixed in the v0.9c candidate; see analysis/v0.9c/bug_ledger.csv. Frozen v0.9b tools retain their historical behaviour. No new confirmed game-byte defect is open in the exercised scope.
+- **게임 내 저장** · 원본 저장을 백업한 뒤 복사본을 사용하세요. 이전 ROM의 강제 저장 상태까지 호환된다고 보장할 수 없습니다.
+- **이름 표시** · 게임 화면과 자판 영역의 글자 칸을 동시에 강제로 예약한 시험 336건에서 일부 글자가 표시되지 않았습니다. 새 게임과 기존 저장으로 확인한 경로에서는 같은 현상이 나타나지 않았습니다.
+- **의상실** · [목록 전환 멈춤 제보](https://github.com/GimoXagros/gba-narikiri2-kor/issues/32)는 mGBA와 VBA-M에서 수정 결과를 확인했습니다. 제보 기기인 Galaxy A52s의 John GBA Lite는 별도 확인이 필요합니다.
+- **소리** · 기본 mGBA에서 의상실 오디오가 v1.1g와 일부 달랐습니다. 타이머를 보정한 참조 코어에서는 일치했습니다. 실기 청취 시험은 진행하지 않았습니다.
 
-PC matrices do not establish full natural gameplay, every event/ending, all hardware/flashcart combinations, arbitrary legacy save conversion or two-console trade. The previous Japanese comparison is not a new independent literary review. Abrupt host power loss is not simulated by ENOSPC/fsync exception tests.
-
-Hardware retest is pending. Current RIGHTS.md wording is preserved and must be resolved for any later publication decision. This task authorizes a local candidate and draft PR only; no release, tag, merge or issue #4 closure.
+[전체 시험 범위](docs/STABLE_PREFLIGHT.md) · [실기 및 장시간 검증](https://github.com/GimoXagros/gba-narikiri2-kor/issues/4) · [v0.9c 당시 기록](docs/history/v0.9c/KNOWN_ISSUES.md)

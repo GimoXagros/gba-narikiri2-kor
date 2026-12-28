@@ -144,7 +144,7 @@ mGBA libretro 0.11-219-e31759b에서 프레임마다 현재 화면의 672개 맵
 
 ## 재현
 
-다음 명령은 비공개 입력이 갖춰진 작업 환경에서 실행한다. `INPUTS`에는 일본어판 `Japanese.gba`와 기존 v1.1b 빌드에서 고정한 `LINK.json`, `BUILD.json`, `reviewed-dialogue-data.json`이 필요하다. v1.1g 누적 BPS는 [공개 배포본](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g)을 사용한다. 기존 출력 폴더를 지정하면 중단된다.
+다음 명령은 비공개 입력이 갖춰진 작업 환경에서 실행한다. `INPUTS`에는 일본어판 `Japanese.gba`와 기존 v1.1b 빌드에서 고정한 `LINK.json`, `BUILD.json`, `reviewed-dialogue-data.json`이 필요하다. RC10 빌드에 쓰는 v1.1g 누적 BPS는 별도 보관본(SHA-256 `48ad8ae53892d6b086887add570a89d8f0d7e388fa6a358605d0498121d25ef2`)이 필요하다. v1.1g의 개별 배포는 종료했다. [정식판 적용](V12_PACKAGE.md)에는 v1.2 누적 BPS만 필요하다. 기존 출력 폴더를 지정하면 중단된다.
 
 ```powershell
 python -B tools/build_stable_candidate.py --inputs INPUTS --patch Xagros_Narikiri2_KOR_v1.1g.bps --out private_validation/recheck

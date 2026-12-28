@@ -1,8 +1,22 @@
-# Build and tests
+# Building and testing v1.2
 
-The local v1.0 candidate build and its exact source chain are documented in [docs/V1_BUILD.md](docs/V1_BUILD.md). Release readiness is recorded in [verification/v1.0.json](verification/v1.0.json); the candidate is not public while required final-artifact progression evidence is incomplete.
+For players, use the [v1.2 package](docs/V12_PACKAGE.md). The release contains a cumulative BPS patch for the original Japanese AN9J image. No older patch is needed to play.
 
-Current original-Japanese-input prerelease: see [v0.9d generation and verification](docs/V09D_PRERELEASE.md). End users apply the new test package directly to the exact Japanese ROM; no separate FFR input is required. The historical build below remains unchanged for reproduction of v0.9b/v0.9c.
+To run the public checks from a clean checkout, use Python 3.14 and the dependencies in `requirements-dev.txt`.
+
+```sh
+python tools/audit_repository.py
+python tools/run_public_tests.py
+python -m unittest discover -s tests -p "test_v12_release.py" -v
+```
+
+See the [v1.2 verification record](verification/v1.2.json) and [RC10 reproduction procedure](docs/STABLE_PREFLIGHT.md). Rebuilding the candidate requires private translation inputs and the archived v1.1g patch. Public contract checks can run without those files. Do not commit ROMs, save files or private corpora.
+
+## Earlier builds
+
+- [v1.1](docs/V11_BUILD.md)
+- [v1.0](docs/V1_BUILD.md)
+- [v0.9d](docs/V09D_PRERELEASE.md)
 
 ## Historical v0.9b build
 

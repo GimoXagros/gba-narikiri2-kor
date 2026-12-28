@@ -1,8 +1,10 @@
 # v1.1e 프리릴리즈
 
+> 이 문서는 이전 시험판의 기록입니다. 개별 배포가 종료되어 현재는 [v1.2 정식판](V12_PACKAGE.md)을 사용합니다.
+
 ## 패치 적용
 
-릴리스에서 `Xagros_Narikiri2_KOR_v1.1e_JP_PACKAGE.zip`을 받아 새 폴더에 풉니다. Python 3.10 이상에서 다음 명령으로 일본어 원본 AN9J에 누적 패치를 적용합니다. 기존 파일과 출력 이름이 겹치면 적용기가 중단됩니다.
+보관한 `Xagros_Narikiri2_KOR_v1.1e_JP_PACKAGE.zip`을 새 폴더에 풉니다. Python 3.10 이상에서 다음 명령으로 일본어 원본 AN9J에 누적 패치를 적용합니다. 기존 파일과 출력 이름이 겹치면 적용기가 중단됩니다.
 
 ```powershell
 python apply_japanese_patch.py Japanese.gba --output Xagros_Narikiri2_KOR_v1.1e.gba
