@@ -1,3 +1,29 @@
+# 나리키리 던전 2 한국어화 v1.2 정식판
+
+v1.1a부터 v1.1g까지의 수정 사항을 v1.2 정식판에 통합했습니다. 일본어판에서 의상을 바꿨다가 돌아오면 TP가 과도하게 늘어나던 오류를 고쳤습니다. 대화창과 회복 아이템 사용 후 메뉴에서 이름이 깨지던 문제도 고쳤고, 의상실의 재료 목록을 넘길 때 같은 글자를 반복해서 복사하는 작업을 줄였습니다. [알려진 사항](KNOWN_ISSUES.md)
+
+[정식판 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2) · [웹 패처](https://gimoxagros.github.io/project-portal/?lang=ko#/project/gba-narikiri2-kor) · [적용 방법과 검증 결과](docs/V12_PACKAGE.md)
+
+v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버전을 순서대로 설치할 필요가 없습니다. RC10을 사용하고 있다면 v1.2와 게임 파일이 동일합니다.
+
+| 버전 | v1.2에 포함된 변경 사항 |
+|---|---|
+| [v1.1a](docs/V12_PACKAGE.md#v11a) | 대사 552개 교정과 대화창 스크롤 오류 수정 |
+| [v1.1b](docs/V12_PACKAGE.md#v11b) | 단어 간격 조정과 ‘아니요’ 버튼 개선 |
+| [v1.1c](docs/V12_PACKAGE.md#v11c) | 기술 버튼 설정 제목의 위쪽 여백 확보 |
+| [v1.1d](docs/V12_PACKAGE.md#v11d) | 퀘스트·전투 정보·첫 마을 메뉴 수정, 코스튬 명칭 교정과 전투 그래픽 복원 |
+| [v1.1e](docs/V12_PACKAGE.md#v11e) | NPC 다섯 명의 이름 복구와 지력 수치 정렬 |
+| [v1.1f](docs/V12_PACKAGE.md#v11f) | 셀시우스·다오스·왈큐레의 대화창 이름 수정 |
+| [v1.1g](docs/V12_PACKAGE.md#v11g) | 의상실과 몬스터 목록 멈춤, 긴 아이템 이름 잘림 수정 |
+
+[v1.2 개발 기록 (한국어)](https://gimoxagros.tistory.com/94?lang=ko) · [v1.2 Development Notes (English)](https://gimoxagros.tistory.com/93)
+
+---
+
+## 과거 배포 기록
+
+아래 내용은 해당 버전이 공개된 당시의 기록입니다. 현재 설치 방법은 [v1.2 안내](docs/V12_PACKAGE.md)를 참고하세요.
+
 # v1.1a — 문구 간격 및 화면 지우기 교정
 
 일본어 원본에 직접 적용하는 누적 한국어 패치입니다. v1.1 ROM에 덧붙이지 않습니다.

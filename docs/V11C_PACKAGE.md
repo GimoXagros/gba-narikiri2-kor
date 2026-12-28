@@ -1,6 +1,8 @@
 # v1.1c 적용과 재현 빌드
 
-v1.1c는 프리릴리즈입니다. [릴리스 페이지](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1c)의 `Xagros_Narikiri2_KOR_v1.1c_JP_PACKAGE.zip`을 새 폴더에 모두 풀고 그 폴더에서 아래 명령을 실행합니다. GitHub의 자동 생성 Source code ZIP은 적용 패키지가 아닙니다.
+> 이 문서는 이전 시험판의 기록입니다. 개별 배포가 종료되어 현재는 [v1.2 정식판](V12_PACKAGE.md)을 사용합니다.
+
+당시 배포한 `Xagros_Narikiri2_KOR_v1.1c_JP_PACKAGE.zip`을 새 폴더에 모두 풀고 그 폴더에서 아래 명령을 실행합니다. GitHub의 자동 생성 Source code ZIP은 적용 패키지가 아닙니다.
 
 일본어 원본 AN9J에 누적 BPS를 직접 적용합니다. 이전 한국어 패치 위에 적용하지 않습니다.
 
