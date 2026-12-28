@@ -1,10 +1,10 @@
 ## 테일즈 오브 더 월드 나리키리 던전 2 한국어화 v1.2 정식판
 
-v1.1a부터 v1.1g까지의 수정 사항을 v1.2 정식판에 통합했습니다. 일본어판에서 의상을 바꿨다가 돌아오면 TP가 과도하게 늘어나던 오류를 고쳤습니다. 기존 저장 파일의 영문 이름과 회복 아이템 사용 후의 이름이 깨지던 문제도 해결했고, 의상실의 재료 목록을 넘길 때 같은 글자를 반복해서 복사하는 작업을 줄였습니다.
+v1.1a부터 v1.1g까지의 수정 사항을 v1.2 정식판에 통합했습니다. 일본어판에서 의상을 바꿨다가 돌아오면 TP가 과도하게 늘어나던 오류를 고쳤습니다. 대화창과 회복 아이템 사용 후 메뉴에서 이름이 깨지던 문제도 고쳤고, 의상실의 재료 목록을 넘길 때 같은 글자를 반복해서 복사하는 작업을 줄였습니다.
 
-[프롤로그 보기 · 34초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) · [전투 보기 · 32초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) · [화면과 웹 패처](https://gimoxagros.github.io/project-portal/?lang=ko#/project/gba-narikiri2-kor)
+[프롤로그 보기 · 34초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) · [3인 파티 보스전 모음](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) · [화면과 웹 패처](https://gimoxagros.github.io/project-portal/?lang=ko#/project/gba-narikiri2-kor)
 
-두 영상은 v1.2에서 촬영한 무음 플레이 영상입니다.
+훌리오·캐로·민트의 3인 파티로 세 보스와 싸우는 장면을 모았습니다. 보스 방에 진입할 수 있도록 시험용 저장에서 위치를 조정했고, 전투는 v1.2 원래 속도로 진행했습니다. 두 영상 모두 무음입니다.
 
 [v1.2 개발 기록 (한국어)](https://gimoxagros.tistory.com/94?lang=ko) · [v1.2 Development Notes (English)](https://gimoxagros.tistory.com/93)
 
@@ -90,7 +90,7 @@ v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버�
 
 원본 ROM 크기 **8 MiB**, 텍스트 포인터 **10,371개**, 문자열 시작 위치 **9,433개**를 유지했습니다. mGBA와 VBA-M에서 의상 교체와 의상실 목록 전환을 확인했습니다.
 
-일반 플레이 시험에서 이름이 누락되지는 않았습니다. 자판 영역까지 인위적으로 채운 시험에서는 빈칸이 부족하면 일부 글자가 빠졌습니다. 의상실의 오디오는 기본 mGBA와 v1.1g를 비교했을 때 차이가 있었고, 타이머를 보정한 참조 코어에서는 일치했습니다. 실제 기기, John GBA Lite, My Boy Premium, 전편 진행, 전체 분기, 통신 플레이와 청취 검증은 남아 있습니다.
+이전 저장 파일 한 건에서 영문 이름의 소문자가 전투 화면 하단에 한글로 섞여 나오는 현상을 확인했습니다. [알려진 사항](https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/KNOWN_ISSUES.md)에서 재현 조건을 확인할 수 있습니다. 자판 영역까지 인위적으로 채운 시험에서는 빈칸이 부족하면 일부 글자가 빠졌습니다. 의상실의 오디오는 기본 mGBA와 v1.1g를 비교했을 때 차이가 있었고, 타이머를 보정한 참조 코어에서는 일치했습니다. 실제 기기, John GBA Lite, My Boy Premium, 전편 진행, 전체 분기, 통신 플레이와 청취 검증은 남아 있습니다.
 
 [검증 결과](https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/verification/v1.2.json) · [상세 시험 범위](https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/STABLE_PREFLIGHT.md) · [실기·장시간 검증 이슈](https://github.com/GimoXagros/gba-narikiri2-kor/issues/4)
 

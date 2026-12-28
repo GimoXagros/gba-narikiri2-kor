@@ -6,11 +6,11 @@
 
 일본어판 GBA 게임의 대사와 메뉴, 도감, 화면 그래픽을 한국어로 즐길 수 있는 패치입니다. 원본과 같은 8 MiB이며 게임 ROM은 포함하지 않습니다.
 
-| [프롤로그 · 34초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) | [전투 · 32초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) |
+| [프롤로그 · 34초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) | [3인 파티 보스전 모음](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) |
 |:---:|:---:|
-| [![세계수 앞에서 나누는 대화](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.png)](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) | [![칠흑의 갱도에서 피코한을 쓰는 장면](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.png)](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) |
+| [![세계수 앞에서 나누는 대화](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.png)](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) | [![훌리오·캐로·민트의 보스전](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.png)](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) |
 
-그림을 누르면 v1.2 플레이 영상이 열립니다. 두 영상 모두 무음입니다.
+그림을 누르면 무음 영상이 열립니다. 보스전은 시험용 저장에서 위치를 조정해 진입한 뒤 실제 속도로 촬영했습니다.
 
 ## 처음 시작한다면
 
@@ -29,7 +29,7 @@ v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버�
 ## v1.2에서 달라진 점
 
 - 의상을 바꿨다가 돌아올 때 TP가 과도하게 늘어나던 원작의 계산 오류를 고쳤습니다.
-- 기존 저장 파일에서 불러온 영문 이름과 회복 아이템 사용 후의 이름 표시를 바로잡았습니다.
+- 대화창에서 이전 저장 파일의 영문 이름이 깨지던 문제와 회복 아이템 사용 후 메뉴의 이름 표시를 고쳤습니다.
 - 의상실 재료 목록에서 같은 글자를 찾고 복사하는 횟수를 줄였습니다.
 
 | 버전 | v1.2에 포함된 변경 사항 |
@@ -71,7 +71,7 @@ v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버�
 
 ## 검증과 지원
 
-원본 ROM 크기 **8 MiB**, 텍스트 포인터 **10,371개**, 문자열 시작 위치 **9,433개**를 유지했습니다. mGBA와 VBA-M에서 의상 교체와 의상실 목록 전환을 확인했습니다. 실제 기기에서의 장시간 플레이와 전체 분기, 통신은 확인하지 못했습니다.
+원본 ROM 크기 **8 MiB**, 텍스트 포인터 **10,371개**, 문자열 시작 위치 **9,433개**를 유지했습니다. mGBA와 VBA-M에서 의상 교체와 의상실 목록 전환을 확인했습니다. 이전 저장 파일 한 건에서 영문 이름의 소문자가 전투 화면 하단에 한글로 섞여 나오는 현상을 확인했습니다. 실제 기기에서의 장시간 플레이와 전체 분기, 통신은 확인하지 못했습니다.
 
 [검증 결과](verification/v1.2.json) · [시험 범위와 한계](docs/STABLE_PREFLIGHT.md) · [알려진 사항](KNOWN_ISSUES.md) · [변경 이력](CHANGELOG.md) · [개발자 안내](BUILDING.md)
 
