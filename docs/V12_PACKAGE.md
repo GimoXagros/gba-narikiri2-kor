@@ -4,7 +4,7 @@ v1.1a부터 v1.1g까지의 수정 사항을 v1.2 정식판에 통합했습니다
 
 [프롤로그 보기 · 34초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) · [3인 파티 보스전 모음](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) · [화면과 웹 패처](https://gimoxagros.github.io/project-portal/?lang=ko#/project/gba-narikiri2-kor)
 
-훌리오·캐로·민트의 3인 파티로 세 보스와 싸우는 장면을 모았습니다. 보스 방에 진입할 수 있도록 시험용 저장에서 위치를 조정했고, 전투는 v1.2 원래 속도로 진행했습니다. 두 영상 모두 무음입니다.
+훌리오·캐로·민트의 3인 파티로 세 보스와 싸우는 장면을 모았습니다. 보스 방에 진입할 수 있도록 시험용 저장에서 위치를 조정했고, 전투는 v1.2 원래 속도로 진행했습니다. 두 영상에는 게임의 배경음과 효과음이 담겨 있으며, 보스전에서는 캐릭터 음성도 들을 수 있습니다.
 
 [v1.2 개발 기록 (한국어)](https://gimoxagros.tistory.com/94?lang=ko) · [v1.2 Development Notes (English)](https://gimoxagros.tistory.com/93)
 

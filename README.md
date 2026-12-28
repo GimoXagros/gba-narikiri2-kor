@@ -10,7 +10,7 @@
 |:---:|:---:|
 | [![세계수 앞에서 나누는 대화](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.png)](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) | [![훌리오·캐로·민트의 보스전](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.png)](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) |
 
-그림을 누르면 무음 영상이 열립니다. 보스전은 시험용 저장에서 위치를 조정해 진입한 뒤 실제 속도로 촬영했습니다.
+그림을 누르면 게임 소리가 담긴 영상이 열립니다. 보스전은 시험용 저장에서 위치를 조정해 진입한 뒤 실제 속도로 촬영했습니다.
 
 ## 처음 시작한다면
 
