@@ -1,11 +1,16 @@
 {
-  "sha_pinned_commit": "0be004d7980139a44ca294de11a91eb87b1c0ef2",
-  "baseline_sha256": "f10e4fb0b4b58e4b9c657deb56d897e47746b6569ef38a906889d560c100f5a0",
+  "version": "v1.2",
+  "channel": "stable",
+  "candidate": "name-fix2",
+  "updated": "2026-12-29",
+  "sha_pinned_commit": "82c1306fb9fc81552ad561d3740e2492e9caf0a3",
+  "previous": "v1.2-rc10.json",
+  "patch_bytes": 385486,
   "source_sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7",
-  "rom_sha256": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82",
+  "baseline_sha256": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82",
+  "rom_sha256": "00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090",
   "bytes": 8388608,
-  "patch_sha256": "03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d",
-  "patch_bytes": 383515,
+  "patch_sha256": "1058ee76a3c066a59869e89c5b9119f2b05e8911349e77644af3ed2fbf49113e",
   "pointer_rows": 10371,
   "pointer_and_start_mismatches": 0,
   "readback": {
@@ -15,153 +20,74 @@
     "starts": 9433,
     "changed": 0
   },
-  "limits": {
-    "hooks": 37,
-    "address_checks": 20,
-    "fresh_default_or_edited_max": 5,
-    "imported_pair_max": 12,
-    "forced_default_tests": 68,
-    "edited_tests": 153,
-    "forced_default_losses": 47
-  },
-  "shortage": {
-    "sha": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82",
-    "artificial": 336,
-    "occupied_from_standard": 214,
-    "min_additional_map_pins": 16,
-    "max_additional_map_pins": 39,
-    "by_site": {
-      "menu": 48,
-      "status": 48,
-      "save": 48,
-      "skill": 48,
-      "refresh": 48,
-      "battle": 48,
-      "event": 48
+  "comparisons": {
+    "VBA-M": {
+      "core_sha256": "bcb5fb8ab944caa5a1ed06213a2dc3747a2ac3741bc953d06afdae0915cb7f4d",
+      "gear_routes": 6,
+      "frames_including_common_prefix": 7554,
+      "name_checks": 6908,
+      "rgb_after_expected_glyph_changes": 0,
+      "oam_mismatches": 0,
+      "screen_routes": 69,
+      "checkpoints": 815,
+      "eeprom_matches": 69
     },
-    "by_type": {
-      "letters": 112,
-      "private": 112,
-      "mixed": 112
-    },
-    "free_counts": {
-      "0": 168,
-      "11": 120,
-      "5": 48
-    },
-    "missing_counts": {
-      "12": 120,
-      "1": 168,
-      "6": 48
-    },
-    "replay_exact": true
+    "mGBA": {
+      "core_sha256": "0d3177c927d791fef897f735d88db3646f7932d02054af108619c6df4e1597f1",
+      "gear_routes": 6,
+      "frames_including_common_prefix": 7554,
+      "name_checks": 6944,
+      "rgb_after_expected_glyph_changes": 0,
+      "oam_mismatches": 0,
+      "screen_routes": 69,
+      "checkpoints": 815,
+      "eeprom_matches": 69
+    }
   },
   "lists": {
-    "paths": 26,
-    "matched": 8900,
-    "press": 5145,
-    "changed": 4617,
-    "rows": 18154,
-    "peak": 80
-  },
-  "performance": {
-    "item": [
-      1560,
-      8,
-      2
-    ],
-    "monster": [
-      1420,
-      7,
-      4
-    ],
-    "costume": [
-      2000,
-      7,
-      3
-    ],
-    "character": [
-      220,
-      17,
-      2
-    ],
-    "buy": [
-      1050,
-      7,
-      2
-    ],
-    "sell": [
-      1080,
-      7,
-      2
-    ]
-  },
-  "tp_matrix": {
-    "mgba": {
-      "cases": 12,
-      "without_ram_writes": 3,
-      "remaining": "controlled current TP fixtures"
+    "item": {
+      "movements": 1560,
+      "p99": 8,
+      "max_display": 2,
+      "events_and_oracle_equal_v12": true
     },
-    "vba": {
-      "cases": 5,
-      "without_ram_writes": 1,
-      "remaining": "controlled current TP fixtures"
+    "monster": {
+      "movements": 1420,
+      "p99": 7,
+      "max_display": 4,
+      "events_and_oracle_equal_v12": true
+    },
+    "costume": {
+      "movements": 2000,
+      "p99": 7,
+      "max_display": 3,
+      "events_and_oracle_equal_v12": true
+    },
+    "character": {
+      "movements": 220,
+      "p99": 17,
+      "max_display": 2,
+      "events_and_oracle_equal_v12": true
+    },
+    "buy": {
+      "movements": 1050,
+      "p99": 7,
+      "max_display": 2,
+      "events_and_oracle_equal_v12": true
+    },
+    "sell": {
+      "movements": 1080,
+      "p99": 7,
+      "max_display": 2,
+      "events_and_oracle_equal_v12": true
     }
-  },
-  "version": "v1.2",
-  "channel": "stable",
-  "candidate": "RC10",
-  "authorization": "USER_APPROVED_EXACT_RC10",
-  "source_qa": {
-    "sha256": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82",
-    "full_text": 8947,
-    "max_including_nul": 283,
-    "hangul": 1078,
-    "flags": {
-      "slayer": 1
-    }
-  },
-  "performance_columns": [
-    "movement_count",
-    "selection_p99_frames",
-    "max_display_delay_frames"
-  ],
-  "gates": {
-    "SOURCE_QA": "PASS_SCOPED_SCAN",
-    "STATIC_BINARY_QA": "PASS",
-    "RC_BUILD": "PASS",
-    "RC_READBACK_QA": "PASS",
-    "RUNTIME_SMOKE": "PASS_SCOPED_EMULATOR"
-  },
-  "emulator": "mGBA libretro 0.11-219-e31759b, VBA-M libretro (shop and TP)",
-  "keyboard_and_save": {
-    "peak_frame": 139,
-    "peak_names": 44,
-    "peak_alloc": 40,
-    "peak_managed_alloc": 16
-  },
-  "menu": {
-    "loops": 38,
-    "frames": 67174,
-    "layout_frames": 66804,
-    "calls": 990,
-    "shots": 130,
-    "map_pairs": 173,
-    "frame_difference": 0
   },
   "saves": {
-    "process_runs": 11,
-    "normal_saves_roundtrip": true,
-    "suspend_consumed": true,
-    "input_saves_unchanged": true
-  },
-  "ending": "Dispatch fixture only",
-  "compared_screens": 144,
-  "historical_differences": "7 HIT images differ from old references in both RC10 and v1.1g",
-  "audio_changed_stereo_pairs_vs_v11g": {
-    "standard": 1771,
-    "control": 1771,
-    "corrected": 0
+    "normal_reload_twice": [
+      "English",
+      "kana"
+    ],
+    "suspend_consumed": true
   },
   "not_run": [
     "physical hardware",
@@ -172,5 +98,5 @@
     "link cable",
     "listening"
   ],
-  "known_limit": "Artificially reserving primary and keyboard tiles can still omit characters. See docs/STABLE_PREFLIGHT.md."
+  "known_limit": "The original v1.2 artificial tile exhaustion case remains outside the tested scope. See docs/STABLE_PREFLIGHT.md."
 }

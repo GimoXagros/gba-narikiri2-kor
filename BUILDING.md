@@ -10,7 +10,7 @@ python tools/run_public_tests.py
 python -m unittest discover -s tests -p "test_v12_release.py" -v
 ```
 
-See the [v1.2 verification record](verification/v1.2.json) and [RC10 reproduction procedure](docs/STABLE_PREFLIGHT.md). Rebuilding the candidate requires private translation inputs and the archived v1.1g patch. Public contract checks can run without those files. Do not commit ROMs, save files or private corpora.
+The v1.2 release assets were replaced on 2026-12-29. Use the installer inside the current release ZIP. The original v1.2 tag documents the first release. For the [current build](docs/LEGACY_NAMES.md) start with the [RC10 build](docs/STABLE_PREFLIGHT.md) and its original BPS, then run `tools/build_legacy_names.py`. Verify against the [current hashes](verification/v1.2.json). Private translation inputs are required for source builds. Do not commit ROMs, save files or private corpora.
 
 ## Earlier builds
 

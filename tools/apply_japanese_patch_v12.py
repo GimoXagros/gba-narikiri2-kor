@@ -9,8 +9,9 @@ from v09c_io import atomic_write_new
 
 SIZE = 0x800000
 SOURCE = "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
-PATCH = "03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d"
-TARGET = "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82"
+PATCH = "1058ee76a3c066a59869e89c5b9119f2b05e8911349e77644af3ed2fbf49113e"
+TARGET = "00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090"
+PATCH_SIZE = 385486
 PATCH_NAME = "Xagros_Narikiri2_KOR_v1.2.bps"
 
 
@@ -22,7 +23,7 @@ def verified(data, length, digest, label):
 
 def apply(source, patch, output):
     original = verified(source.read_bytes(), SIZE, SOURCE, "Japanese AN9J source ROM")
-    delta = verified(patch.read_bytes(), 383515, PATCH, "v1.2 patch")
+    delta = verified(patch.read_bytes(), PATCH_SIZE, PATCH, "v1.2 patch")
     target = verified(apply_bps(original, delta), SIZE, TARGET, "Patched ROM")
     atomic_write_new(output, target)
 
