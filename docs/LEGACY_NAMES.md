@@ -1,6 +1,6 @@
-# 이전 저장의 주인공 이름 표시 수정 후보
+# v1.2 교체본의 이전 저장 이름 표시와 장비 창
 
-이 문서는 v1.2 이후의 로컬 검증 후보를 다룬다. 공개 v1.2 패치와 기존 빌더의 기준 해시는 유지한다. 저장 형식이나 글리프 ID를 변경하지 않는다.
+2026년 12월 29일 v1.2 교체본의 검증 기록이다. 여기서 비교한 v1.2는 [12월 27일 초판](../verification/v1.2-rc10.json)이다. 저장 형식과 글리프 ID는 유지했다.
 
 ## 재현과 원인
 
@@ -25,10 +25,12 @@
 `requirements-dev.txt`의 의존성과 보관 중인 고정 입력이 필요하다. 입력 디렉터리에 `Japanese.gba`, `reviewed-dialogue-data.json`, `LINK.json`, `BUILD.json`을 준비한다. 새 출력 폴더는 빌더가 만든다.
 
 ```powershell
-python tools/build_legacy_names.py --inputs <inputs> --patch <v1.2.bps> --out <new-directory>
+python tools/build_legacy_names.py --inputs <inputs> --patch <original-RC10.bps> --out <new-directory>
 $env:NARIKIRI2_V12_ROM = '<private-v1.2.gba>'
 python -m unittest discover -s tests -p test_legacy_names.py -v
 ```
+
+빌더의 입력 BPS는 12월 27일 초판이다. [RC10 빌드](STABLE_PREFLIGHT.md)에서 생성할 수 있다. 교체본을 다시 입력하지 않는다.
 
 생성된 BPS는 일본어판 AN9J에 한 번만 적용한다. 이미 한국어화한 ROM에는 적용하지 않는다.
 
@@ -37,8 +39,8 @@ python -m unittest discover -s tests -p test_legacy_names.py -v
 | 일본어판 | `a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7` |
 | v1.2 | `73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82` |
 | 첫 후보 | `27ebfe5b1c3a2842fb322996c7e63f9850536ebe393b585e377816a27593852b` |
-| 장비 창 수정 후보 | `00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090` |
-| 수정 후보 누적 BPS | `1058ee76a3c066a59869e89c5b9119f2b05e8911349e77644af3ed2fbf49113e` |
+| 12월 29일 교체본 | `00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090` |
+| 교체본 누적 BPS | `1058ee76a3c066a59869e89c5b9119f2b05e8911349e77644af3ed2fbf49113e` |
 
 ## 확인 결과와 한계
 

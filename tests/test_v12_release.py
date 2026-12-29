@@ -1,4 +1,4 @@
-"""Bind the public installer, verification summary and RC10 release."""
+"""Bind the public installer, verification summary and v1.2 replacement."""
 import json
 from pathlib import Path
 import sys
@@ -10,12 +10,18 @@ import apply_japanese_patch_v12 as patcher
 
 
 class ReleaseTests(unittest.TestCase):
-    def test_rc10_identity(self):
+    def test_replacement_identity(self):
         info = json.loads((ROOT / "verification/v1.2.json").read_bytes())
-        self.assertEqual((info["version"], info["candidate"]), ("v1.2", "RC10"))
+        self.assertEqual((info["version"], info["candidate"]), ("v1.2", "name-fix2"))
+        prior = json.loads((ROOT / "verification" / info["previous"]).read_bytes())
+        self.assertEqual(info["baseline_sha256"], prior["rom_sha256"])
+        self.assertEqual(prior["candidate"], "RC10")
+        self.assertNotEqual(prior["rom_sha256"], info["rom_sha256"])
+        self.assertEqual(info["readback"]["starts"], 9433)
         self.assertEqual(info["source_sha256"], patcher.SOURCE)
         self.assertEqual(info["patch_sha256"], patcher.PATCH)
         self.assertEqual(info["rom_sha256"], patcher.TARGET)
+        self.assertEqual(info["patch_bytes"], patcher.PATCH_SIZE)
         self.assertEqual(info["bytes"], 8388608)
         self.assertEqual(info["pointer_rows"], 10371)
         self.assertEqual(info["pointer_and_start_mismatches"], 0)

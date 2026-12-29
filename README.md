@@ -4,6 +4,8 @@
 
 **[v1.2 정식판 다운로드](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2)** · **[웹에서 패치하기](https://gimoxagros.github.io/project-portal/?lang=ko#/project/gba-narikiri2-kor)** · [설치 안내와 파일 해시](docs/V12_PACKAGE.md) · [오류 제보](https://github.com/GimoXagros/gba-narikiri2-kor/issues)
 
+**2026년 12월 29일에 v1.2 배포 파일을 교체했습니다.** 이전 저장의 영문 소문자가 전투·장비 창과 일부 의뢰 대사에서 한글로 보이던 문제를 고쳤습니다. 일본어 가나 이름도 복원했으며, VBA-M에서 장비 해제 창의 커서가 한 프레임 늦게 나타나던 문제를 해결했습니다.
+
 일본어판 GBA 게임의 대사와 메뉴, 도감, 화면 그래픽을 한국어로 즐길 수 있는 패치입니다. 원본과 같은 8 MiB이며 게임 ROM은 포함하지 않습니다.
 
 | [프롤로그 · 34초](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4) | [3인 파티 보스전 모음](https://gimoxagros.github.io/project-portal/assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4) |
@@ -24,7 +26,7 @@ PC용 ZIP을 풀었다면 해당 폴더에서 Python 3.10 이상으로 실행하
 python apply_japanese_patch.py Japanese.gba --output Xagros_Narikiri2_KOR_v1.2.gba
 ```
 
-v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버전을 순서대로 설치할 필요가 없습니다. RC10을 사용하고 있다면 v1.2와 게임 파일이 동일합니다.
+v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버전을 순서대로 설치할 필요가 없습니다. 12월 27일에 받은 v1.2 또는 RC10을 사용 중이라면 일본어 원본에 새 패치를 적용하세요. 파일명은 같습니다. 원래 저장 파일을 백업하고 새 ROM은 별도 폴더에 저장하세요.
 
 ## v1.2에서 달라진 점
 
@@ -71,9 +73,11 @@ v1.1a~v1.1g 프리릴리즈의 개별 배포는 종료했습니다. 중간 버�
 
 ## 검증과 지원
 
-원본 ROM 크기 **8 MiB**, 텍스트 포인터 **10,371개**, 문자열 시작 위치 **9,433개**를 유지했습니다. mGBA와 VBA-M에서 의상 교체와 의상실 목록 전환을 확인했습니다. 이전 저장 파일 한 건에서 영문 이름의 소문자가 전투 화면 하단에 한글로 섞여 나오는 현상을 확인했습니다. 실제 기기에서의 장시간 플레이와 전체 분기, 통신은 확인하지 못했습니다.
+원본 ROM 크기 **8 MiB**, 텍스트 포인터 **10,371개**, 문자열 시작 위치 **9,433개**를 유지했습니다. mGBA와 VBA-M에서 각각 69경로를 점검했습니다. 실제 기기에서의 장시간 플레이와 전체 분기, 통신은 확인하지 못했습니다.
 
-[검증 결과](verification/v1.2.json) · [시험 범위와 한계](docs/STABLE_PREFLIGHT.md) · [알려진 사항](KNOWN_ISSUES.md) · [변경 이력](CHANGELOG.md) · [개발자 안내](BUILDING.md)
+교체본의 결과 ROM SHA-256은 `00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090`입니다.
+
+[검증 결과](verification/v1.2.json) · [이름 표시와 커서 검증](docs/LEGACY_NAMES.md) · [초판 시험 기록](docs/STABLE_PREFLIGHT.md) · [알려진 사항](KNOWN_ISSUES.md) · [변경 이력](CHANGELOG.md) · [개발자 안내](BUILDING.md)
 
 문제를 제보할 때는 버전, 기기나 에뮬레이터 이름, 발생 장소와 버튼 순서를 적어 주세요. 게임 ROM은 첨부하지 마세요.
 
