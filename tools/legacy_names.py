@@ -31,12 +31,15 @@ TAILS = (
     (0x3716B4, 0x371722, "D07964:007F9178", 0x37164C),
     (0x36D138, 0x36D19C, "D07904:007F8B38", 0x36D0EC),
     (0x34EA18, 0x34EA47, "D07389:007F4304", 0x34E9F0),
+    (0x352C04, 0x352C62, "D07166:007F2A20", 0x352BBC),
+    (0x3543D4, 0x35442F, "D07089:007F22FC", 0x35438C),
 )
 KANA, TABLE, INIT = (row[0] for row in TAILS[2:5])
 BANKS = tuple(row[0] for row in TAILS[5:21])
-ACTOR, EXPAND, EXTENDED = (row[0] for row in TAILS[21:])
+ACTOR, EXPAND, EXTENDED, REUSE, GEAR = (row[0] for row in TAILS[21:])
 STORE = 0xC5A1E
 PRESCAN = rc.DIRECT_STAGE + 2
+MENU_SCAN = rc.ALLOC + 30
 
 
 def hud():
@@ -395,6 +398,96 @@ SPEAKERS = (
 BATTLE = 0x22324
 
 
+def equipment_reuse():
+    # The top row competes with item icons. Probe only the lower row,
+    # before a bank is allocated and after CHECK validates the layout.
+    # ALLOC + tile scratch + saved tile regs + REPLACE = 80 bytes.
+    # Read the outer return PC only after identifying DIRECT_STAGE.
+    # Its remaining 16 bytes and MENU's 24 put the caller at SP+116.
+    return assemble(f"""
+        ldr r1,[sp,#76]
+        ldr r2,direct
+        cmp r1,r2
+        bne miss
+        ldr r1,[sp,#116]
+        ldr r2,gear
+        cmp r1,r2
+        bne miss
+        ldr r1,tiles
+        movs r2,r5
+    slot:
+        movs r3,#28
+    word:
+        ldr r0,[r1,r3]
+        ldr r6,[r4,r3]
+        cmp r0,r6
+        bne advance
+        subs r3,#4
+        bpl word
+        movs r0,r2
+        pop {{r4-r6,pc}}
+    advance:
+        adds r1,#32
+        adds r2,#1
+        subs r0,r2,r5
+        cmp r0,#12
+        blo slot
+    miss:
+        movs r0,#0
+        ldr r1,scan
+        bx r1
+        .balign 4,0
+    direct: .word {ROM+rc.DIRECT_STAGE+136+1}
+    gear: .word {ROM+DIRECT[1]+4+1}
+    tiles: .word {0x0600C000+416*32}
+    scan: .word {ROM+rc.SCAN+1}
+    """, REUSE)
+
+
+# The two raw layout controls and the shared compressed label in 0x11D28.
+LAYOUT = (0x11D68, 0x11DB0, 0x11DE0)
+FIRST_LABEL, SECOND_LABEL = 0x11D8A, 0x11E00
+
+
+def equipment_labels():
+    # Only the fixed raw controls use the native formatter. Keep its varargs.
+    # Decode the common label once inside the caller's frame. r9 stays the
+    # original ROM address on failure, so both rows fall back to DRAW.
+    return assemble("""
+        push {r1-r3,lr}
+        mov r2,sp
+        bl 0x0836d2e4
+        add sp,#12
+        pop {pc}
+    first:
+        mov r9,r1
+        push {r0,lr}
+        movs r0,r1
+        add r1,sp,#8
+        movs r2,#16
+        bl 0x0836f7c4
+        cmp r0,#0
+        beq restore
+        mov r9,r0
+    restore:
+        pop {r0,r3}
+        mov lr,r3
+    second:
+        mov r1,r9
+        mov r3,sp
+        cmp r3,r1
+        bne fallback
+        ldr r3,draw
+        bx r3
+    fallback:
+        ldr r3,fmt
+        bx r3
+        .balign 4,0
+    draw: .word 0x080c5a3d
+    fmt: .word 0x08001ddd
+    """, GEAR)
+
+
 def patches(base):
     yield BATTLE, assemble(f"bl {ROM+HUD}", BATTLE)
     for sites, dest in ((DIRECT, rc.MENU), (SPEAKERS, rc.PROMPT)):
@@ -412,3 +505,12 @@ def patches(base):
     for site, op in ((rc.REPLACE+24, "blo"), (rc.REPLACE+28, "bhi")):
         yield site, assemble(f"{op} {ROM+EXTENDED}", site)
     yield from kana_banks(base)
+    # COMMIT pins each read-only match in the pending map before the next scan.
+    yield MENU_SCAN, assemble(f"bl {ROM+REUSE}", MENU_SCAN)
+    yield REUSE, equipment_reuse()
+    yield GEAR, equipment_labels()
+    # 0x11D28 saves r9, has no early returns and does not address SP here.
+    yield FIRST_LABEL, assemble(f"sub sp,#16; bl {ROM+GEAR+12}", FIRST_LABEL)
+    yield SECOND_LABEL, assemble(f"bl {ROM+GEAR+36}; add sp,#16", SECOND_LABEL)
+    for site in LAYOUT:
+        yield site, assemble(f"bl {ROM+GEAR}", site)

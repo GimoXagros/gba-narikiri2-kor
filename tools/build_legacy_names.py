@@ -15,8 +15,9 @@ from strict_packed_tree import unpack_tree
 from strict_unit_codec import decode_parts
 
 PATCH = "03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d"
-TARGET = "27ebfe5b1c3a2842fb322996c7e63f9850536ebe393b585e377816a27593852b"
-STEM = "Xagros_Narikiri2_KOR_name-fix"
+PRE_CURSOR = "27ebfe5b1c3a2842fb322996c7e63f9850536ebe393b585e377816a27593852b"
+TARGET = "00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090"
+STEM = "Xagros_Narikiri2_KOR_name-fix2"
 
 
 def overlay(base):
@@ -24,10 +25,14 @@ def overlay(base):
     image, records = bytearray(base), []
     tails = {start: (end, key) for start, end, key, _ in names.TAILS}
     words = {names.HUD: 7, names.WALK: 0, names.EXTENDED: 0, names.KANA: 2,
-             names.INIT: 1, names.ACTOR: 2}
+             names.INIT: 1, names.ACTOR: 2, names.REUSE: 4, names.GEAR: 2}
     guards = {names.rc.REPLACE+24: "blo", names.rc.REPLACE+28: "bhi"}
     for at, data in names.patches(base):
         end = at + len(data)
+        if at == names.MENU_SCAN:
+            require(sha(image) == PRE_CURSOR, "Previous name fix changed")
+            require(base[0x11E38:0x11E44] == bytes.fromhex("e83d2c08 f03d2c08 fc3d2c08"),
+                    "Unexpected equipment layout pointers")
         if at in tails:
             bound, key = tails[at]
             require(at % 4 == 0 and end <= bound, "Outside " + key)
@@ -39,6 +44,11 @@ def overlay(base):
                 validate_thumb(data, words[at])
             else:
                 require(len(data) == 64, "Unexpected mask or pointer block")
+        elif at in (names.FIRST_LABEL, names.SECOND_LABEL):
+            key = "equipment_label_%05x" % at
+            move = "mov r9,r1" if at == names.FIRST_LABEL else "mov r1,r9"
+            require(base[at:end] == assemble(f"{move}; bl {ROM+DRAW}", at), "Wrong label caller")
+            validate_thumb(data, 0)
         elif at in guards:
             key = "name_range_%05x" % at
             before = assemble(f"{guards[at]} {ROM+names.rc.REPLACE+64}", at)
@@ -46,7 +56,7 @@ def overlay(base):
         else:
             key = "name_call_%05x" % at
             dest = {names.BATTLE: 0x1AC8, names.STORE: 0xC5A2C,
-                    names.PRESCAN: names.rc.CHECK}.get(at, DRAW)
+                    names.PRESCAN: names.rc.CHECK, names.MENU_SCAN: names.rc.SCAN}.get(at, DRAW)
             require(base[at:end] == assemble(f"bl {ROM+dest}", at), "Unexpected caller " + key)
         image[at:end] = data
         records.append(dict(owner=key, offset=at, end=end, before_sha256=sha(base[at:end]),
